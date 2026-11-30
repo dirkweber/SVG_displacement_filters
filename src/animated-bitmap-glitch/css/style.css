@@ -1,0 +1,99 @@
+@import "../../css/defaults.css";
+@import "./_animations.css";
+
+body {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  background-color: #2e2d42;
+  background-size:
+    auto,
+    contain,
+    100% 100%;
+  --glitch-metal: url("../img/fedm_metal.webp");
+  background-image:
+    radial-gradient(circle, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.9) 80%),
+    repeating-radial-gradient(circle, transparent, transparent 2px, #2a3d37 2px, #2a3d37 4px),
+    var(--glitch-metal);
+}
+
+.glitch-button {
+  display: block;
+  border: none;
+  background: transparent;
+  position: relative;
+  margin: 0 auto;
+  flex: 0 0 auto;
+  cursor: crosshair;
+
+  &:hover {
+    outline: none;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .glitch-button__filtered {
+    &:active,
+    &:hover,
+    &:focus {
+      filter: url("#dm-filter--hover");
+    }
+
+    .glitch-button--morphing & {
+      filter: url("#dm-filter--active");
+    }
+  }
+}
+
+.glitch-button__text {
+  fill: white;
+  font:
+    80px/0.75 "Graduate",
+    sans-serif;
+  text-transform: uppercase;
+}
+
+.glitch-button__text,
+.glitch-button__img {
+  .glitch-button--inactive &:nth-of-type(1) {
+    pointer-events: auto;
+    animation: swapTextIn 0.15s 1 forwards;
+  }
+
+  .glitch-button--active &:nth-of-type(1) {
+    pointer-events: none;
+    animation: swapTextOut 0.15s 1 forwards;
+  }
+
+  &:nth-of-type(2) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .glitch-button--inactive &:nth-of-type(2) {
+    pointer-events: none;
+    animation: swapTextOut 0.15s 1 forwards;
+  }
+
+  .glitch-button--active &:nth-of-type(2) {
+    pointer-events: auto;
+    animation: swapTextIn 0.15s 1 forwards;
+  }
+}
+
+.spin1,
+.spin2,
+.spin3 {
+  fill: none;
+  stroke-width: 6px;
+  stroke: white;
+  opacity: 1;
+}
+
+.spin2 {
+  stroke-width: 3px;
+}
+
+.spin3 {
+  stroke-width: 3px;
+}

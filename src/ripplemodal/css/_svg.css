@@ -1,0 +1,95 @@
+.waves {
+  pointer-events: none;
+}
+
+.klikbut {
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.klikbut__text {
+  font-size: 40px;
+  fill: var(--btnTxt);
+  pointer-events: none;
+  transition: fill 0.3s;
+
+  .klikbut:hover & {
+    fill: var(--btnTxt--hover);
+  }
+}
+
+.klikbut__bg {
+  fill: var(--btnTxt--hover);
+  cursor: pointer;
+  transition:
+    fill 0.2s,
+    transform 0.2s cubic-bezier(0.005, 0.625, 0.37, 1.65) 0.2s;
+  transform: scale(1);
+
+  .klikbut:hover & {
+    fill: var(--btnTxt);
+    transform: translate(-20px, -20px) scale(1.5);
+  }
+}
+
+.layer {
+  position: relative;
+  display: flex;
+  justify-content: stretch;
+  margin: auto;
+  width: 480px;
+  height: 480px;
+}
+
+.modal {
+  display: none;
+  will-change: display, opacity, transform;
+}
+
+.content {
+  will-change: filter;
+  filter: url(#dm-filter);
+}
+
+.modal--active {
+  display: block;
+  pointer-events: auto;
+  animation: modalin 1s ease-out forwards;
+}
+
+.modal--inactive {
+  display: block;
+  pointer-events: none;
+  animation: modalout 0.8s 0.4s ease-out forwards;
+}
+
+.modal__bg {
+  fill: var(--modalBgCol);
+}
+
+.modal__text {
+  fill: var(--modalTxt);
+  font-size: 46px;
+}
+
+.closebut {
+  cursor: pointer;
+}
+
+.closebut__bg {
+  fill: var(--btnCloseBgCol);
+  transition: fill 0.3s;
+
+  .closebut:hover & {
+    fill: var(--btnCloseBgCol--hover);
+  }
+}
+
+.wrapper {
+  display: block;
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 480px;
+  height: 480px;
+}

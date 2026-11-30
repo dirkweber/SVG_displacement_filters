@@ -1,0 +1,491 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Progrss Indicator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <section>
+      <div
+        id="progress"
+        class="progress-indicator"
+        aria-labelledby="progress-valuenow"
+        role="progressbar"
+        aria-valuemin="0%"
+        aria-valuenow="0%"
+        aria-valuemax="100%"
+      >
+        <div class="progress-label">
+          <p id="progress-valuenow" class="progress-label__value">
+            <span class="hidden">Progress </span>0%<span class="hidden"> completed.</span>
+          </p>
+        </div>
+        <svg
+          class="progress-indicator__bar"
+          xmlns="http://www.w3.org/2000/svg"
+          width="400"
+          height="150"
+          aria-role="presentation"
+        >
+          <defs>
+            <filter id="blur-filter-1" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="8" />
+            </filter>
+            <filter id="blur-filter-2" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="3" />
+            </filter>
+            <filter id="blur-filter-3" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="1" />
+            </filter>
+            <filter
+              id="dm-filter"
+              x="0"
+              y="0"
+              width="440"
+              height="150"
+              color-interpolation-filters="sRGB"
+              preserveAspectRatio="none"
+              filterUnits="userSpaceOnUse"
+            >
+              <feFlood flood-color="transparent" result="FLOOD_TRANS" />
+              <feImage
+                id="feimage"
+                href=""
+                width="100%"
+                height="750"
+                x="0"
+                y="-600"
+                result="FEIMG_MAP"
+                preserveAspectRatio="none"
+              ></feImage>
+              <feGaussianBlur
+                id="gaussianblur"
+                in="SourceGraphic"
+                stdDeviation="4"
+                result="BLUR_SOURCE"
+              />
+
+              <feFlood
+                id="floodNeutral"
+                flood-color="rgba(128, 0, 128)"
+                result="FLOOD_NEUTRAL"
+                width="1%"
+                x="0%"
+              ></feFlood>
+              <feMerge result="MERGE_FLOOD">
+                <feMergeNode in="FLOOD_TRANS" />
+                <feMergeNode in="FLOOD_NEUTRAL" />
+              </feMerge>
+              <feGaussianBlur in="MERGE_FLOOD" stdDeviation="10" result="BLUR_FLOOD" />
+              <feMerge result="MERGE_ALL">
+                <feMergeNode in="FEIMG_MAP" />
+                <feMergeNode in="BLUR_FLOOD" />
+              </feMerge>
+              <feDisplacementMap
+                id="displSource"
+                in="BLUR_SOURCE"
+                RESULT="DISPL_SOURCE"
+                in2="MERGE_ALL"
+                scale="0"
+                xChannelSelector="R"
+                yChannelSelector="B"
+              ></feDisplacementMap>
+
+              <feFlood
+                id="floodMask10"
+                flood-color="black"
+                result="FLOOD_MASK_10"
+                width="440"
+              ></feFlood>
+              <feMerge result="MERGE_MASK">
+                <feMergeNode in="FLOOD_TRANS" />
+                <feMergeNode in="FLOOD_MASK_10" />
+              </feMerge>
+              <feGaussianBlur in="MERGE_MASK" stdDeviation="20" result="BLUR_MASK" />
+              <feComposite
+                in="SourceGraphic"
+                in2="BLUR_MASK"
+                in="BLUR_10"
+                operator="in"
+                result="COMP_SOURCE"
+              />
+
+              <feFlood id="floodMask20" flood-color="black" result="FLOOD_MASK_20" x="0"></feFlood>
+              <feMerge result="MERGE_DM">
+                <feMergeNode in="FLOOD_TRANS" />
+                <feMergeNode in="FLOOD_MASK_20" />
+              </feMerge>
+              <feGaussianBlur in="MERGE_DM" stdDeviation="20" result="BLUR_MASK_20" />
+              <feComposite
+                in="DISPL_SOURCE"
+                in2="BLUR_MASK_20"
+                in="BLUR_MASK_20"
+                operator="in"
+                result="COMP_MAP"
+              />
+
+              <feMerge result="MERGE_DM">
+                <feMergeNode in="COMP_SOURCE" />
+                <feMergeNode in="COMP_MAP" />
+              </feMerge>
+            </filter>
+            <g id="animations">
+              <animate
+                class="js_syncStart"
+                href="#floodNeutral"
+                attributeName="width"
+                values="7%;120%;"
+                dur="15s"
+                repeatCount="1"
+                begin="indefinite"
+                end="indefinite"
+              />
+              <animate
+                class="js_syncStart"
+                href="#feimage"
+                id="feImgAnim"
+                attributeName="y"
+                trom="-550"
+                to="0"
+                dur="12s"
+                repeatCount="100"
+                begin="indefinite"
+                end="indefinite"
+                restart="always"
+                fill="remove"
+              />
+              <animate
+                class="js_syncStart"
+                href="#displSource"
+                id="displAnim"
+                attributeName="scale"
+                values="0; 210; 60; 60"
+                keySplines="
+                0.61, 1, 0.88, 1;
+                0.61, 1, 0.88, 1;
+                0.61, 1, 0.88, 1"
+                keyTimes="
+                0;0.025;0.05; 1"
+                calcMode="spline"
+                dur="12s"
+                repeatCount="1"
+                begin="indefinite"
+                end="indefinite"
+                fill="remove"
+              />
+              <animate
+                class="js_syncStart"
+                href="#floodMask10"
+                attributeName="width"
+                values="40;440"
+                dur="13s"
+                repeatCount="1"
+                begin="indefinite"
+                end="indefinite"
+              />
+              <animate
+                class="js_syncStart"
+                href="#floodMask20"
+                attributeName="x"
+                values="10;440"
+                dur="13s"
+                repeatCount="1"
+                begin="indefinite"
+                end="indefinite"
+              />
+              <animate
+                class="js_syncStart"
+                href="#stripePtrn"
+                begin="indefinite"
+                end="indefinite"
+                attributeName="x"
+                from="-400"
+                to="0"
+                dur="13s"
+                repeatCount="1"
+              />
+              <animate
+                class="js_syncStart"
+                href="#stripePtrn"
+                begin="indefinite"
+                attributeName="opacity"
+                values="1; 1; 0"
+                keyTimes="0; 0.9; 1"
+                dur="12s"
+                fill="freeze"
+                repeatCount="1"
+              />
+              <animate
+                class="js_syncStart"
+                href="#barLine"
+                id="barAnimMove"
+                begin="indefinite"
+                end="indefinite"
+                attributeName="x1"
+                values="40;340"
+                dur="10s"
+                repeatCount="1"
+              />
+              <animate
+                class="js_syncStart"
+                href="#barLine"
+                id="barAnimOut"
+                begin="indefinite"
+                attributeName="stroke"
+                values="hsla(70, 100%, 46%, 0); hsl(70, 100%, 46%); hsl(70, 100%, 46%); hsla(70, 100%, 46%, 0)"
+                keyTimes="0; 0.1; 0.98; 1"
+                dur="10s"
+                repeatCount="1"
+              />
+            </g>
+          </defs>
+          <defs>
+            <linearGradient
+              id="bargradient"
+              x1="0"
+              x2="0"
+              y1="0"
+              y2="1"
+              color-interpolation="sRGB"
+              gradientUnits="objectBoundingBox"
+            >
+              <stop offset="0.1" stop-color="hsl(120, 100%, 50%)" />
+              <stop offset="0.3" stop-color="hsl(84, 100%, 76%)" />
+              <stop offset="0.5" stop-color="hsl(84, 100%, 50%)" />
+              <stop offset="0.75" stop-color="hsl(120, 100%, 40%)" />
+              <stop offset="1" stop-color="hsl(120, 100%, 50%)" />
+            </linearGradient>
+            <linearGradient
+              id="stripegradient"
+              x1="0"
+              x2="0"
+              y1="0"
+              y2="1"
+              color-interpolation="sRGB"
+              gradientUnits="objectBoundingBox"
+            >
+              <stop offset="0.1" stop-color="hsl(50, 100%, 50%)" />
+              <stop offset="0.3" stop-color="hsl(50, 100%, 82%)" />
+              <stop offset="0.5" stop-color="hsl(50, 100%, 50%)" />
+              <stop offset="0.75" stop-color="hsl(50, 100%, 40%)" />
+              <stop offset="1" stop-color="hsl(50, 100%, 45%)" />
+            </linearGradient>
+            <clipPath id="myClip">
+              <rect x="40" y="61" width="360" height="28" rx="14" />
+            </clipPath>
+            <pattern
+              id="stripes"
+              viewBox="0,0,54,28"
+              width="9%"
+              height="100%"
+              preserveAspectRatio="none"
+            >
+              <rect
+                x="0"
+                y="0"
+                width="25"
+                height="28"
+                fill="url(#stripegradient)"
+                transform="skewX(45)"
+              />
+            </pattern>
+          </defs>
+          <g id="target" class="progress-indicator__filtertarget">
+            <g class="progress-indicator__dropshadow" filter="url(#blur-filter-1)">
+              <rect width="440" height="150" fill="transparent" />
+              <line
+                class="progress-indicator__shadow"
+                x1="30"
+                y1="66%"
+                x2="410"
+                y2="66%"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <g class="progress-indicator__pill">
+              <rect x="40" y="61" width="360" height="28" fill="url(#bargradient)" rx="14" />
+              <g clip-path="url(#myClip)">
+                <rect
+                  id="stripePtrn"
+                  x="-400"
+                  y="61"
+                  width="440"
+                  height="28"
+                  fill="url(#stripes)"
+                ></rect>
+                <rect
+                  filter="url(#blur-filter-2)"
+                  x="40"
+                  y="61"
+                  width="360"
+                  height="28"
+                  fill="transparent"
+                  rx="14"
+                  stroke="hsl(120, 100%, 25%)"
+                  stroke-width="4"
+                />
+              </g>
+              <g filter="url(#blur-filter-3)" opacity="0.7">
+                <rect width="100%" height="100%" fill="transparent" />
+                <line
+                  x1="55"
+                  y1="70"
+                  x2="58"
+                  y2="70"
+                  stroke="white"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="65"
+                  y1="70"
+                  x2="385"
+                  y2="70"
+                  stroke="white"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+              </g>
+              <line
+                id="barLine"
+                x1="400"
+                y1="66"
+                x2="340"
+                y2="66"
+                stroke="transparent"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <button
+        id="btn-download"
+        class="download-btn"
+        style="overflow: visible"
+        aria-label="start download"
+      >
+        <svg
+          width="100%"
+          height="100"
+          viewBox="0 0 70 70"
+          preserveAspectRatio="xMidYMin"
+          style="overflow: visible"
+        >
+          <defs>
+            <linearGradient
+              id="bg"
+              x1="0"
+              x2="0"
+              y1="-1"
+              y2="1"
+              color-interpolation="sRGB"
+              gradientUnits="objectBoundingBox"
+            >
+              <animate
+                id="gradientHoverAnimIn"
+                begin="indefinite"
+                attributeName="y2"
+                values="1; 2"
+                dur="0.4s"
+                fill="freeze"
+                repeatCount="1"
+              />
+              <animate
+                id="gradientHoverAnimOut"
+                fill="freeze"
+                begin="indefinite"
+                attributeName="y2"
+                values="2; 1"
+                dur="0.8s"
+                repeatCount="1"
+                fill="freeze"
+              />
+              <stop offset="0" stop-color="hsl(120, 100%, 36%)" />
+              <stop offset="0.33" stop-color="hsl(120, 100%, 50%)" />
+              <stop offset="0.66" stop-color="hsl(120, 100%, 36%)" />
+              <stop offset="1" stop-color="hsl(120, 100%, 50%)" />
+            </linearGradient>
+            <symbol id="arrow" class="download-arrow-icon">
+              <circle cx="50%" cy="50%" r="33" fill="none" stroke="white" />
+              <line x1="35.5" y1="17" x2="35.5" y2="52" stroke="white">
+                <animate
+                  id="arrowHoverAnimIn"
+                  begin="indefinite"
+                  attributeName="y2"
+                  values="52; 42"
+                  dur="0.3s"
+                  repeatCount="1"
+                  fill="freeze"
+                />
+                <animate
+                  begin="arrowHoverAnimIn.begin"
+                  attributeName="y1"
+                  values="17; 42"
+                  dur="0.3s"
+                  repeatCount="1"
+                  fill="freeze"
+                />
+                <animate
+                  id="arrowHoverAnimOut"
+                  begin="indefinite"
+                  attributeName="y2"
+                  values="42; 54"
+                  dur="0.3s"
+                  repeatCount="1"
+                  fill="freeze"
+                />
+                <animate
+                  begin="arrowHoverAnimOut.begin"
+                  attributeName="y1"
+                  values="42; 17"
+                  dur="0.3s"
+                  repeatCount="1"
+                  fill="freeze"
+                />
+              </line>
+
+              <polyline points="14,39 35.5,54 55,39" stroke="white" fill="none">
+                <animateTransform
+                  begin="arrowHoverAnimIn.begin"
+                  attributeName="transform"
+                  attributeType="XML"
+                  type="translate"
+                  from="0 0"
+                  to="0 -10"
+                  dur="0.3s"
+                  repeatCount="1"
+                  fill="freeze"
+                />
+                <animateTransform
+                  begin="arrowHoverAnimOut.begin"
+                  attributeName="transform"
+                  attributeType="XML"
+                  type="translate"
+                  from="0 -10"
+                  to="0 0"
+                  dur="0.3s"
+                  repeatCount="1"
+                  fill="freeze"
+                />
+              </polyline>
+            </symbol>
+            <mask id="mask">
+              <use href="#arrow" />
+            </mask>
+          </defs>
+
+          <use href="#arrow" />
+          <rect width="100%" height="100%" fill="url(#bg)" mask="url(#mask)" /></svg
+        ><span class="download-btn__label">Start</span>
+      </button>
+    </section>
+    <script type="module" src="./scripts/script.ts"></script>
+  </body>
+</html>

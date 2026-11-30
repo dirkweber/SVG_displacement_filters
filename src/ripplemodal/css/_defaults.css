@@ -1,0 +1,10 @@
+body {
+  display: flex;
+  justify-content: center;
+  background: var(--bgCol);
+  font-family: "Varela Round", sans-serif;
+}
+
+::selection {
+  background: var(--bgCol);
+}

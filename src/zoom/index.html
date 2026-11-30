@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Zoom</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <svg
+      id="mars_svg"
+      width="100%"
+      height="100%"
+      viewBox="0 0 3000 1800"
+      preserveaspectRatio="xMidYMid meet"
+    >
+      <defs>
+        <filter
+          id="dm-filter"
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          color-interpolation-filters="sRGB"
+        >
+          <feImage id="absmap" x="0" y="-600" width="3000" height="3000" result="FEIMG_ABS" />
+          <feImage
+            id="magnifyer"
+            x="50%"
+            y="50%"
+            width="700"
+            height="700"
+            result="FEIMG_MAGNIFYER"
+          />
+
+          <feMerge result="MERGE_ALL">
+            <feMergeNode in="FEIMG_ABS" />
+            <feMergeNode in="FEIMG_MAGNIFYER" />
+          </feMerge>
+
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="MERGE_ALL"
+            scale="-1700"
+            xChannelSelector="R"
+            yChannelSelector="B"
+          />
+        </filter>
+      </defs>
+      <g id="filtered">
+        <g id="wrapper">
+          <foreignObject width="6000" height="1800" id="filtered">
+            >
+            <picture>
+              <source
+                media="(min-width: 1600px)"
+                srcset="./img/mars-w3000.webp 3000w, ./img/mars-w6000.webp 6000w"
+                type="image/webp"
+              />
+              <source
+                media="(min-width: 680px)"
+                srcset="./img/mars-w2040.webp 2040w, ./img/mars-w6000.webp 6000w"
+                type="image/webp"
+              />
+              <source
+                srcset="./img/mars-w1360.webp 1360w, ./img/mars-w2040.webp 2040w"
+                type="image/webp"
+              />
+              <img
+                class="mars-img"
+                id="filteredimage"
+                src="./img/mars-w6000.webp"
+                height="1800"
+                width="6000"
+              />
+            </picture>
+          </foreignObject>
+        </g>
+      </g>
+    </svg>
+    <script type="module" src="./scripts/script.ts"></script>
+  </body>
+</html>

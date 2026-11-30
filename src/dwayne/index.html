@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Dwayne</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <svg
+      width="100%"
+      height="100%"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 256 256"
+      preserveAspecRatio="xMidYMid"
+    >
+      <defs>
+        <filter id="filter" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+          <feImage
+            id="feimage-abs-map"
+            x="0"
+            y="0"
+            width="100%"
+            height="100%"
+            result="ABSOLUTEMAP"
+            preserveAspectratio="none"
+          />
+          <feImage
+            id="feimage-polyline"
+            x="0"
+            y="0"
+            width="100%"
+            height="100%"
+            result="POLYLINE"
+            preserveAspectratio="none"
+          />
+          <feMerge result="MERGE_IMG">
+            <feMergeNode in="ABSOLUTEMAP" />
+            <feMergeNode in="POLYLINE" />
+          </feMerge>
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="MERGE_IMG"
+            scale="-200"
+            xChannelSelector="R"
+            yChannelSelector="B"
+          />
+        </filter>
+      </defs>
+      <image
+        id="filteredImage"
+        class="filtered"
+        href="img/dwayne.jpg"
+        x="0"
+        y="0"
+        height="100%"
+        width="100%"
+      />
+    </svg>
+    <p>
+      <a href="https://commons.wikimedia.org/w/index.php?curid=25135388"
+        >By Eva Rinaldi - Dwayne Johnson, CC BY-SA 2.0</a
+      >
+    </p>
+    <script type="module" src="./scripts/script.ts"></script>
+  </body>
+</html>

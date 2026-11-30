@@ -1,0 +1,9 @@
+:root {
+  --bgCol: #424a5e;
+  --btnTxt: white;
+  --btnTxt--hover: #9f6dd8;
+  --modalBgCol: rgba(232, 224, 235, 0.8);
+  --modalTxt: #697277;
+  --btnCloseBgCol: #4b5969;
+  --btnCloseBgCol--hover: #d9a7f2;
+}

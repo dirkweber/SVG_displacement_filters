@@ -1,0 +1,29 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" preserveAspectRatio="none" version="1.1" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<style type="text/css">
+          .red-blur {
+            fill:transparent;
+            stroke: #ff0000;
+            stroke-width: 256px;
+          }
+          
+          .blue-blur {
+            fill:transparent;
+            stroke: #0000ff;
+            stroke-width: 256px;
+            mix-blend-mode: screen;
+          }
+        </style>
+<filter id="feimginput__blur" width="512" height="512" x="-128" y="-128" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse">
+<feGaussianBlur in="SourceGraphic" stdDeviation="64" />
+<feComponentTransfer>
+<feFuncA type="table" tableValues="0 .195 .31 .37 .43 .5 .58 .65 .72 .83 1.0" />
+</feComponentTransfer>
+</filter>
+</defs>
+<rect width="256" height="256" x="0" y="0" fill="#000" />
+<g filter="url(#feimginput__blur)">
+<path id="redpath" d="M0,-128 C-32,180 159,421 223,191" class="red-blur" />
+<path id="bluepath" d="M-57,94 C-61,-155 431,162 156,78" class="blue-blur" />
+</g>
+</svg>

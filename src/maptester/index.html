@@ -1,0 +1,314 @@
+<!doctype html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Visualizing several Displacement Maps</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+  <section class="image-wrapper">
+    <svg
+      class="image-wrapper__image"
+      width="256"
+      height="256"
+      viewBox="0 0 256 256"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <style type="text/css">
+          .filtered {
+            filter: url(#filter);
+          }
+        </style>
+        <filter
+          id="filter"
+          width="256"
+          height="256"
+          x="0"
+          y="0"
+          color-interpolation-filters="sRGB"
+          filterUnits="userSpaceOnUse"
+        >
+          <feImage
+            id="feimage"
+            width="100%"
+            height="100%"
+            x="0"
+            y="0"
+            result="10_MAP"
+            href="img/fedm_identity.png"
+          />
+          <feDisplacementMap
+            id="displacement"
+            in="SourceGraphic"
+            in2="10_MAP"
+            scale="100"
+            xChannelSelector="R"
+            yChannelSelector="B"
+          />
+        </filter>
+      </defs>
+      <image
+        id="map"
+        href="../img/pattern-a.svg"
+        width="100%"
+        height="100%"
+        class="filtered"
+      />
+    </svg>
+    <section class="image-wrapper__sources" id="viewsource">
+      <code class="image-wrapper__code" id="filtercode"> </code>
+      <img
+        class="image-wrapper__map"
+        id="map-preview"
+        width="256"
+        height="256"
+        src="img/fedm_identity.png"
+        alt="Preview of displacement-map"
+      />
+      <button id="toggleview" class="image-wrapper__toggleview">Show Code</button>
+    </section>
+  </section>
+
+  <section class="map-scale-wrapper">
+    <div class="map-scale-wrapper__value" id="scaleval">scale: 100</div>
+    <input
+      class="map-scale-wrapper__scale-range"
+      id="scale"
+      type="range"
+      min="-256"
+      max="256"
+      steps="4"
+      value="100"
+      size="50"
+    />
+  </section>
+  <ul class="map-select" id="thumbs">
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-a" checked="checked" />
+      <label class="map-select__label" for="thumb-a">
+        <figure class="map-select__figure">
+          <img
+            class="map-select__image"
+            src="img/fedm_identity.png"
+            width="100%"
+            item-height="100%"
+          />
+          <figcaption class="map-select__title">Identity Map</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-b" />
+      <label class="map-select__label" for="thumb-b">
+        <figure class="map-select__figure">
+          <img
+            class="map-select__image"
+            src="img/fedm_distort-100.jpg"
+            width="100%"
+            item-height="100%"
+          />
+          <figcaption class="map-select__title">Distort -100</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-c" />
+      <label class="map-select__label" for="thumb-c">
+        <figure class="map-select__figure">
+          <img
+            class="map-select__image"
+            src="img/fedm_distortplus100.jpg"
+            width="100%"
+            item-height="100%"
+          />
+          <figcaption class="map-select__title">Distort +100</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-d" />
+      <label class="map-select__label" for="thumb-d">
+        <figure class="map-select__figure">
+          <img
+            class="map-select__image"
+            src="img/fedm_canvas.jpg"
+            width="100%"
+            item-height="100%"
+          />
+          <figcaption class="map-select__title">Canvas</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-e" />
+      <label class="map-select__label" for="thumb-e">
+        <figure class="map-select__figure">
+          <img
+            class="map-select__image"
+            src="img/fedm_cracks.jpg"
+            width="100%"
+            item-height="100%"
+          />
+          <figcaption class="map-select__title">Cracks</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-f" />
+      <label class="map-select__label" for="thumb-f">
+        <figure class="map-select__figure">
+          <img
+            class="map-select__image"
+            src="img/fedm_crystal.jpg"
+            width="100%"
+            item-height="100%"
+          />
+          <figcaption class="map-select__title">Crystal</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-g" />
+      <label class="map-select__label" for="thumb-g">
+        <figure class="map-select__figure">
+          <img class="map-select__image" src="img/fedm_glass.jpg" width="100%" item-height="100%" />
+          <figcaption class="map-select__title">Glass</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-h" />
+      <label class="map-select__label" for="thumb-h">
+        <figure class="map-select__figure">
+          <img
+            class="map-select__image"
+            src="img/fedm_oceanwaves.jpg"
+            width="100%"
+            item-height="100%"
+          />
+          <figcaption class="map-select__title">Ocean Waves</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-i" />
+      <label class="map-select__label" for="thumb-i">
+        <figure class="map-select__figure">
+          <img
+            class="map-select__image"
+            src="img/fedm_oscillation.jpg"
+            width="100%"
+            item-height="100%"
+          />
+          <figcaption class="map-select__title">Oscillation</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-j" />
+      <label class="map-select__label" for="thumb-j">
+        <figure class="map-select__figure">
+          <img
+            class="map-select__image"
+            src="img/fedm_polar2circle.jpg"
+            width="100%"
+            item-height="100%"
+          />
+          <figcaption class="map-select__title">Polar Square to Circle</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-k" />
+      <label class="map-select__label" for="thumb-k">
+        <figure class="map-select__figure">
+          <img
+            class="map-select__image"
+            src="img/fedm_polar2square.jpg"
+            width="100%"
+            item-height="100%"
+          />
+          <figcaption class="map-select__title">Polar Circle to Square</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-l" />
+      <label class="map-select__label" for="thumb-l">
+        <figure class="map-select__figure">
+          <img
+            class="map-select__image"
+            src="img/fedm_raster.jpg"
+            width="100%"
+            item-height="100%"
+          />
+          <figcaption class="map-select__title">Raster</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-m" />
+      <label class="map-select__label" for="thumb-m">
+        <figure class="map-select__figure">
+          <img
+            class="map-select__image"
+            src="img/fedm_ripple.jpg"
+            width="100%"
+            item-height="100%"
+          />
+          <figcaption class="map-select__title">Ripple</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-n" />
+      <label class="map-select__label" for="thumb-n">
+        <figure class="map-select__figure">
+          <img class="map-select__image" src="img/fedm_tiles.jpg" width="100%" item-height="100%" />
+          <figcaption class="map-select__title">Tiles</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-o" />
+      <label class="map-select__label" for="thumb-o">
+        <figure class="map-select__figure">
+          <img class="map-select__image" src="img/fedm_twirl.jpg" width="100%" item-height="100%" />
+          <figcaption class="map-select__title">Twirl</figcaption>
+        </figure>
+      </label>
+    </li>
+    <li class="map-select__thumb">
+      <input type="radio" name="radio" id="thumb-p" />
+      <label class="map-select__label" for="thumb-p">
+        <figure class="map-select__figure">
+          <img class="map-select__image" src="img/fedm_waves.jpg" width="100%" item-height="100%" />
+          <figcaption class="map-select__title">Waves</figcaption>
+        </figure>
+      </label>
+    </li>
+  </ul>
+  <section class="map-channelselector-wrapper" id="channel">
+    <fieldset class="map-channelselector-wrapper__group">
+      <span class="map-channelselector-wrapper__title">x-channel selector</span>
+      <input type="radio" name="xchannel" id="redx" value="R" checked="checked" data-channel="x" />
+      <label class="map-channelselector-wrapper__label--red" for="redx">red</label>
+      <input type="radio" name="xchannel" id="bluex" value="B" data-channel="x" />
+      <label class="map-channelselector-wrapper__label--blue" for="bluex">green</label>
+    </fieldset>
+    <fieldset class="map-channelselector-wrapper__group">
+      <span class="map-channelselector-wrapper__title">y-channel selector</span>
+      <input type="radio" name="ychannel" id="redy" value="R" data-channel="y" />
+      <label class="map-channelselector-wrapper__label--red" for="redy">red</label>
+      <input type="radio" name="ychannel" id="bluey" value="B" checked="checked" data-channel="y" />
+      <label class="map-channelselector-wrapper__label--blue" for="bluey">green</label>
+    </fieldset>
+  </section>
+</body>
+<script type="module" src="./scripts/script.ts"></script>
+
+</html>

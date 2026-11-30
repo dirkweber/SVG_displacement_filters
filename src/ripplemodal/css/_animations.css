@@ -1,0 +1,30 @@
+@keyframes modalin {
+  from {
+    opacity: 0;
+    transform: translate(40%, 40%) scale(0.2);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0) scale(1);
+  }
+}
+
+@keyframes modalout {
+  from {
+    transform: translate(0) scale(1);
+    opacity: 1;
+  }
+
+  99% {
+    transform: translate(-25%, -25%) scale(1.5);
+    opacity: 0;
+    display: block;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-1000px, 0) scale(1);
+    display: none;
+  }
+}

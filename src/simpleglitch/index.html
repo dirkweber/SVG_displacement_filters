@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Simple Glitch</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <p>
+      Simple 'Glitch' effect, created by applying a SMIL animation to an feFlood SVG filter
+      primitive.
+    </p>
+    <p id="infotext">Click anywhere to inspect displacement map</p>
+    <svg class="glitch" width="100%" height="100%" viewBox="0 0 800 160">
+      <defs>
+        <filter
+          id="simpleglitchfilter"
+          x="0"
+          y="0"
+          width="1"
+          height="1"
+          color-interpolation-filters="sRGB"
+          preserveAspectRatio="none"
+        >
+          <feFlood width="100%" height="100%" flood-color="rgb(128, 0, 128)" result="BASE-COLOR" />
+          <feFlood width="100%" height="10" flood-color="rgb(255, 0, 128)" result="X-TRANSFORM">
+            <animate
+              attributeName="y"
+              values="0px; 150px; 40px; 110px; 0px"
+              dur="2.5s"
+              repeatCount="indefinite"
+              begin="0"
+            />
+            <animate
+              attributeName="height"
+              values="10px; 30px; 15px; 40px; 10px;"
+              dur="4s"
+              repeatCount="indefinite"
+              begin="0"
+            />
+          </feFlood>
+          <feMerge result="MERGE">
+            <feMergeNode in="BASE-COLOR" />
+            <feMergeNode in="X-TRANSFORM" />
+          </feMerge>
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="MERGE"
+            scale="8"
+            xChannelSelector="R"
+            yChannelSelector="B"
+          >
+            <animate
+              attributeName="scale"
+              values="-8; 5.5; 0; 8; 4.5; 7; -4; -9; 5; -5.5; 19; -8"
+              dur="6s"
+              repeatCount="indefinite"
+              begin="0"
+            />
+          </feDisplacementMap>
+        </filter>
+      </defs>
+      <g filter="url(#simpleglitchfilter)">
+        <rect width="100%" height="100%" fill="transparent" fill-opacity="0" />
+        <text y="70%" x="50%" text-anchor="middle" letter-spacing="-.09em">SIMPLE GLITCH</text>
+      </g>
+    </svg>
+
+    <script type="module" src="./scripts/script.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+@keyframes glow-1 {
+  0% {
+    transform: translate(1px, -5px) scale(1.2);
+  }
+
+  100% {
+    transform: translate(-9px, -5px) scale(1.2);
+  }
+}
+
+@keyframes glow-2 {
+  0% {
+    transform: translate(-9px, -5px) scale(1.2);
+  }
+
+  100% {
+    transform: translate(1px, -5px) scale(1.2);
+  }
+}
+
+@keyframes glow-3 {
+  0% {
+    transform: translate(-4px, -10px) scale(1.2);
+  }
+
+  100% {
+    transform: translate(-4px, 1px) scale(1.2);
+  }
+}
+
+@keyframes glow-4 {
+  0% {
+    transform: translate(-4px, 1px) scale(1.2);
+  }
+
+  100% {
+    transform: translate(-4px, -10px) scale(1.2);
+  }
+}

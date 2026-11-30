@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Simple Example for an horizontally animated Displacement Map</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+    <p class="infotext" id="infotext">Click anywhere to inspect displacement map</p>
+    <svg class="container" xmlns="http://www.w3.org/2000/svg" width="1024px" height="1024px">
+      <defs>
+        <filter
+          id="dm-filter"
+          x="-20%"
+          y="-20%"
+          width="140%"
+          height="140%"
+          color-interpolation-filters="sRGB"
+          preserveAspectRatio="none"
+        >
+          <feImage
+            id="feimage"
+            preserveAspectRatio="none"
+            result="FEIMG1"
+            width="3762"
+            height="100%"
+            x="0"
+            y="0"
+          >
+            <animate attributeName="x" values="0;-1882;" dur="21s" repeatCount="1000" />
+          </feImage>
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="FEIMG1"
+            scale="70"
+            xChannelSelector="R"
+            yChannelSelector="B"
+          >
+            <animate attributeName="scale" from="0" to="20" dur="5s" repeatCount="1" id="fadein" />
+            <animate
+              attributeName="scale"
+              values="20;200;20"
+              dur="9s"
+              repeatCount="1000"
+              begin="fadein.end"
+            />
+          </feDisplacementMap>
+          <feGaussianBlur id="gaussianblur" stdDeviation="1.25" />
+          <feConvolveMatrix order="3" kernelMatrix="3.3 -3.3  3.3 -3.3 -.3 -3.3 3.3  -3.3  3.3" />
+        </filter>
+      </defs>
+      <g class="displacement">
+        <svg width="100%" height="100%" viewBox="0 0 800 400">
+          <rect width="100%" height="100%" fill="transparent" />
+          <text class="bungeeinline" y="50%" x="50%" text-anchor="middle" letter-spacing="-.09em">
+            <tspan dy="0">Neuro</tspan>
+            <tspan x="50%" dy=".75em">honey</tspan>
+          </text>
+        </svg>
+      </g>
+    </svg>
+
+    <script type="module" src="./scripts/script.ts"></script>
+  </body>
+</html>

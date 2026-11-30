@@ -1,0 +1,6 @@
+:root {
+  --nav-level1-width: 150px;
+  --text-shadow-anim-begin: rgb(201, 65, 255) 0.1em 0.1em 1em;
+  --text-shadow-anim-end: rgb(201, 65, 255) -0.1em -0.1em 1em;
+  --text-shadow-hover-end: rgba(201, 65, 255, 0) -0.1em -0.1em 1em;
+}

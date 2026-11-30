@@ -1,0 +1,33 @@
+.l1__btn {
+  display: block;
+  appearance: none;
+  cursor: pointer;
+  border: none;
+  width: 70px;
+  height: 70px;
+  background-color: transparent;
+  overflow: visible;
+  transition: transform 0.3s ease-out;
+
+  &:focus,
+  &:hover {
+    transform: scale(1.2);
+  }
+
+  &:focus,
+  &:active {
+    outline: none;
+  }
+}
+
+.l1__symbol {
+  position: relative;
+  width: 75px;
+  height: 75px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.l1__btn:hover .symbol {
+  filter: url("#dm-filter--hover");
+}

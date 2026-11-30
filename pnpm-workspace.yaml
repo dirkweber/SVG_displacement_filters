@@ -1,0 +1,17 @@
+packages:
+  - .
+
+allowBuilds:
+  # Optional file watcher. The prebuilt binary ships in the tarball, so the install script stays off.
+  fsevents: false
+
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: false
+
+overrides:
+  # Vite+ toolchain. Keep aligned with `vp toolchain vite-plus-core` and `vp toolchain vitest`.
+  vite@*: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vitest@*: 5.1.1
+  # Keep transitive PostCSS on a release that includes the 8.5.18 security fixes
+  # (GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849).
+  "postcss@<=8.5.17": 8.5.34

@@ -1,0 +1,49 @@
+@import "../../css/defaults.css";
+
+body {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background:
+    linear-gradient(
+      0deg,
+      rgba(19, 0, 34, 0.3),
+      rgba(19, 0, 34, 0.9) 35%,
+      rgba(19, 0, 34, 1) 50%,
+      rgba(19, 0, 34, 0.9) 65%,
+      rgba(19, 0, 34, 0.3)
+    ),
+    url(../img/fedm_bgpattern-warped.svg) center no-repeat,
+    rgb(19, 0, 34);
+  background-size: 100%;
+  display: flex;
+}
+
+.container {
+  position: relative;
+  width: 800px;
+  height: 400px;
+  margin: auto;
+}
+
+.displacement {
+  filter: url("#dm-filter");
+}
+
+.corben {
+  display: block;
+  position: relative;
+  margin: 0 auto;
+  padding: 0.5em;
+  top: 50%;
+  fill: white;
+  font:
+    120px/0.75 "Corben",
+    sans-serif;
+}
+
+.infotext {
+  font:
+    0.8em/0.75 "Bungee",
+    sans-serif;
+}

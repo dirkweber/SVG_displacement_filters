@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" class="displacementmap" width="256" height="256" preserveAspectRatio="none" version="1.1" viewBox="0 0 256 256">
+    <g transform="scale(-1,-1) translate(-256, -256)">
+        <rect width="20%" height="5%" x="0" y="0" fill="rgb(0 , 0, 127)" />
+        <rect width="20%" height="5%" x="20%" y="0" fill="rgb(0 , 0, 156)" />
+        <rect width="20%" height="5%" x="40%" y="0" fill="rgb(0 , 0, 170)" />
+        <rect width="20%" height="5%" x="60%" y="0" fill="rgb(0 , 0, 80)" />
+        <rect width="20%" height="5%" x="80%" y="0" fill="rgb(0 , 0, 166)" />
+
+        <rect width="20%" height="5%" x="0" y="5%" fill="rgb(0 , 0, 84)" />
+        <rect width="20%" height="5%" x="20%" y="5%" fill="rgb(0 , 0, 160)" />
+        <rect width="20%" height="5%" x="40%" y="5%" fill="rgb(0 , 0, 170)" />
+        <rect width="20%" height="5%" x="60%" y="5%" fill="rgb(0 , 0, 110)" />
+        <rect width="20%" height="5%" x="80%" y="5%" fill="rgb(0 , 0, 120)" />
+
+        <rect width="20%" height="5%" x="0" y="10%" fill="rgb(0 , 0, 90)" />
+        <rect width="20%" height="5%" x="20%" y="10%" fill="rgb(0 , 0, 80)" />
+        <rect width="20%" height="5%" x="40%" y="10%" fill="rgb(0 , 0, 130)" />
+        <rect width="20%" height="5%" x="60%" y="10%" fill="rgb(0, 0, 90)" />
+        <rect width="20%" height="5%" x="80%" y="10%" fill="rgb(0, 0, 160)" />
+
+        <rect width="20%" height="5%" x="0" y="15%" fill="rgb(10, 0, 100)" />
+        <rect width="20%" height="5%" x="80%" y="15%" fill="rgb(0, 0, 127)" />
+        <rect width="20%" height="5%" x="20%" y="15%" fill="rgb(0, 0, 90)" />
+        <rect width="20%" height="5%" x="40%" y="15%" fill="rgb(0, 0, 164)" />
+        <rect width="20%" height="5%" x="60%" y="15%" fill="rgb(0, 0, 150)" />
+
+        <rect width="20%" height="5%" x="0" y="20%" fill="rgb(0, 0, 135)" />
+        <rect width="20%" height="5%" x="40%" y="20%" fill="rgb(0, 0, 168)" />
+        <rect width="20%" height="5%" x="20%" y="20%" fill="rgb(0, 0, 127)" />
+        <rect width="20%" height="5%" x="60%" y="20%" fill="rgb(0, 0, 81))" />
+        <rect width="20%" height="5%" x="80%" y="20%" fill="rgb(0, 0, 140)" />
+
+        <rect width="20%" height="5%" x="0" y="25%" fill="rgba(0, 0, 105)" />
+        <rect width="20%" height="5%" x="20%" y="25%" fill="rgba(0, 0, 80)" />
+        <rect width="20%" height="5%" x="40%" y="25%" fill="rgba(0, 0, 110)" />
+        <rect width="20%" height="5%" x="60%" y="25%" fill="rgba(0, 0, 134)" />
+        <rect width="20%" height="5%" x="80%" y="25%" fill="rgba(0, 0, 170)" />
+
+        <rect width="20%" height="5%" x="0" y="30%" fill="rgb(0, 0, 166)" />
+        <rect width="20%" height="5%" x="20%" y="30%" fill="rgb(0, 0, 158)" />
+        <rect width="20%" height="5%" x="40%" y="30%" fill="rgb(0, 0, 170)" />
+        <rect width="20%" height="5%" x="60%" y="30%" fill="rgb(0, 0, 80)" />
+        <rect width="20%" height="5%" x="80%" y="30%" fill="rgb(0, 0, 90)" />
+
+        <rect width="20%" height="5%" x="0" y="35%" fill="rgb(0, 0, 82)" />
+        <rect width="20%" height="5%" x="20%" y="35%" fill="rgb(0, 0, 88)" />
+        <rect width="20%" height="5%" x="40%" y="35%" fill="rgb(0, 0, 168)" />
+        <rect width="20%" height="5%" x="60%" y="35%" fill="rgb(0, 0, 100)" />
+        <rect width="20%" height="5%" x="80%" y="35%" fill="rgb(0, 0, 156)" />
+
+        <rect width="20%" height="5%" x="0" y="40%" fill="rgb(0, 0, 170)" />
+        <rect width="20%" height="5%" x="20%" y="40%" fill="rgb(0, 0, 164)" />
+        <rect width="20%" height="5%" x="40%" y="40%" fill="rgb(0, 0, 80)" />
+        <rect width="20%" height="5%" x="80%" y="40%" fill="rgb(0, 0, 127)" />
+        <rect width="20%" height="5%" x="60%" y="40%" fill="rgb(0, 0, 87)" />
+
+        <rect width="20%" height="5%" x="0" y="45%" fill="rgb(0, 0, 82)" />
+        <rect width="20%" height="5%" x="20%" y="45%" fill="rgb(0, 0, 168)" />
+        <rect width="20%" height="5%" x="40%" y="45%" fill="rgb(0, 0, 170)" />
+        <rect width="20%" height="5%" x="60%" y="45%" fill="rgb(0, 0, 157)" />
+        <rect width="20%" height="5%" x="80%" y="45%" fill="rgb(0, 0, 131)" />
+
+        <rect width="20%" height="5%" x="0" y="50%" fill="rgb(0, 0, 86)" />
+        <rect width="20%" height="5%" x="20%" y="50%" fill="rgb(0, 0, 98)" />
+        <rect width="20%" height="5%" x="40%" y="50%" fill="rgb(0, 0, 170)" />
+        <rect width="20%" height="5%" x="60%" y="50%" fill="rgb(0, 0, 154)" />
+        <rect width="20%" height="5%" x="80%" y="50%" fill="rgb(0, 0, 165)" />
+
+        <rect width="20%" height="5%" x="0" y="55%" fill="rgb(0, 0, 170)" />
+        <rect width="20%" height="5%" x="20%" y="55%" fill="rgb(0, 0, 80)" />
+        <rect width="20%" height="5%" x="40%" y="55%" fill="rgb(0, 0, 90)" />
+        <rect width="20%" height="5%" x="60%" y="55%" fill="rgb(0, 0, 163)" />
+        <rect width="20%" height="5%" x="80%" y="55%" fill="rgb(0, 0, 159)" />
+
+        <rect width="20%" height="5%" x="0" y="60%" fill="rgb(0, 0, 81)" />
+        <rect width="20%" height="5%" x="20%" y="60%" fill="rgb(0, 0, 169)" />
+        <rect width="20%" height="5%" x="40%" y="60%" fill="rgb(0, 0, 157)" />
+        <rect width="20%" height="5%" x="60%" y="60%" fill="rgb(0, 0, 170)" />
+        <rect width="20%" height="5%" x="80%" y="60%" fill="rgb(0, 0, 86)" />
+
+        <rect width="20%" height="5%" x="0" y="65%" fill="rgb(0, 0, 76)" />
+        <rect width="20%" height="5%" x="20%" y="65%" fill="rgb(0, 0, 134)" />
+        <rect width="20%" height="5%" x="40%" y="65%" fill="rgb(0, 0, 170)" />
+        <rect width="20%" height="5%" x="60%" y="65%" fill="rgb(0, 0, 122)" />
+        <rect width="20%" height="5%" x="80%" y="65%" fill="rgb(0, 0, 137)" />
+
+        <rect width="20%" height="5%" x="0" y="70%" fill="rgb(0, 0, 87)" />
+        <rect width="20%" height="5%" x="20%" y="70%" fill="rgb(0, 0, 162)" />
+        <rect width="20%" height="5%" x="40%" y="70%" fill="rgb(0, 0, 170)" />
+        <rect width="20%" height="5%" x="60%" y="70%" fill="rgb(0, 0, 157)" />
+        <rect width="20%" height="5%" x="80%" y="70%" fill="rgb(0, 0, 80)" />
+
+        <rect width="20%" height="5%" x="0" y="75%" fill="rgb(0, 0, 166)" />
+        <rect width="20%" height="5%" x="20%" y="75%" fill="rgb(0, 0, 82)" />
+        <rect width="20%" height="5%" x="40%" y="75%" fill="rgb(0, 0, 171)" />
+        <rect width="20%" height="5%" x="60%" y="75%" fill="rgb(0, 0, 78)" />
+        <rect width="20%" height="5%" x="80%" y="75%" fill="rgb(0, 0, 167)" />
+
+        <rect width="20%" height="5%" x="0" y="80%" fill="rgb(0, 0, 79)" />
+        <rect width="20%" height="5%" x="20%" y="80%" fill="rgb(0, 0, 168)" />
+        <rect width="20%" height="5%" x="40%" y="80%" fill="rgb(0, 0, 84)" />
+        <rect width="20%" height="5%" x="60%" y="80%" fill="rgb(0, 0, 168)" />
+        <rect width="20%" height="5%" x="80%" y="80%" fill="rgb(0, 0, 91)" />
+
+        <rect width="20%" height="5%" x="0" y="85%" fill="rgb(0, 0, 84)" />
+        <rect width="20%" height="5%" x="20%" y="85%" fill="rgb(0, 0, 90)" />
+        <rect width="20%" height="5%" x="40%" y="85%" fill="rgb(0, 0, 116)" />
+        <rect width="20%" height="5%" x="60%" y="85%" fill="rgb(0, 0, 170)" />
+        <rect width="20%" height="5%" x="80%" y="85%" fill="rgb(0, 0, 82)" />
+
+        <rect width="20%" height="5%" x="0" y="90%" fill="rgb(0, 0, 170)" />
+        <rect width="20%" height="5%" x="20%" y="90%" fill="rgb(0, 0, 142)" />
+        <rect width="20%" height="5%" x="40%" y="90%" fill="rgb(0, 0, 86)" />
+        <rect width="20%" height="5%" x="60%" y="90%" fill="rgb(0, 0, 160)" />
+        <rect width="20%" height="5%" x="80%" y="90%" fill="rgb(0, 0, 120)" />
+
+        <rect width="20%" height="5%" x="0" y="95%" fill="rgb(0, 0, 94)" />
+        <rect width="20%" height="5%" x="20%" y="95%" fill="rgb(0, 0, 78)" />
+        <rect width="20%" height="5%" x="40%" y="95%" fill="rgb(0, 0, 157)" />
+        <rect width="20%" height="5%" x="60%" y="95%" fill="rgb(0, 0, 167)" />
+        <rect width="20%" height="5%" x="80%" y="95%" fill="rgb(0, 0, 124)" />
+    </g>
+</svg>

@@ -1,0 +1,33 @@
+@import "../../css/defaults.css";
+
+body {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background-size: 100%;
+  background: black;
+  display: flex;
+}
+
+.container {
+  position: relative;
+  max-width: 600px;
+  height: 100%;
+  margin: auto;
+}
+
+.displacement {
+  filter: url("#dm-filter");
+}
+
+.rubik {
+  display: block;
+  position: relative;
+  margin: 0 auto;
+  padding: 0.5em;
+  top: 50%;
+  fill: black;
+  font:
+    9em/1 "Rubik Mono One",
+    sans-serif;
+}

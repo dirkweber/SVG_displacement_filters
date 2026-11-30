@@ -1,0 +1,21 @@
+@keyframes swapTextOut {
+  0% {
+    visibility: visible;
+  }
+
+  100%,
+  50% {
+    visibility: hidden;
+  }
+}
+
+@keyframes swapTextIn {
+  0%,
+  50% {
+    visibility: hidden;
+  }
+
+  100% {
+    visibility: visible;
+  }
+}

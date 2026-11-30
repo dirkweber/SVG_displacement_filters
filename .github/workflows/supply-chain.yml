@@ -1,0 +1,40 @@
+name: Supply Chain
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  hardening-checks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # setup-node cache: pnpm shells out to pnpm during setup — enable first
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Validate lockfile sources
+        run: node scripts/verify-pnpm-lockfile-sources.mjs
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Audit dependencies
+        run: pnpm audit --audit-level high
+
+      - name: Check
+        run: pnpm run check
+
+      - name: Build
+        run: pnpm run build

@@ -1,0 +1,39 @@
+@import "../../css/defaults.css";
+
+html,
+body {
+  color: white;
+  text-align: center;
+}
+
+body {
+  background: black;
+}
+
+.container {
+  position: relative;
+  display: block;
+  margin: 0 auto;
+  width: 800px;
+  height: 540px;
+}
+
+.info {
+  fill: white;
+}
+
+.filter-jpgmap {
+  filter: url("#dm-filter1");
+}
+
+.filter-svgmap {
+  filter: url("#dm-filter2");
+}
+
+.filter-svgmapantialiased-strong {
+  filter: url("#dm-filter3");
+}
+
+.filter-svgmapantialiased-weak {
+  filter: url("#dm-filter4");
+}

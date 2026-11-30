@@ -1,0 +1,7 @@
+.filter-in {
+  filter: url("#filter-in");
+}
+
+.filter-out {
+  filter: url("#filter-out");
+}

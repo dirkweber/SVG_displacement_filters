@@ -1,0 +1,9 @@
+body {
+  text-align: center;
+  background: #001326
+    radial-gradient(50vw 50vh ellipse at center left, #229b8f 0%, #052634 75%, #001326 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3em;
+}

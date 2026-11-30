@@ -1,0 +1,13 @@
+# Version-update PRs are disabled (open-pull-requests-limit: 0).
+# Dependabot security updates stay on via GitHub repo settings
+# (Code security → Dependabot security updates) — not this file.
+# Routine bumps: `pnpm run check:updates` (ncu), then a human-owned PR.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: deps

@@ -1,0 +1,141 @@
+@import "../../css/defaults.css";
+
+:root {
+  --text: white;
+  --text-hover: rgb(203, 241, 256);
+  --bg: rgb(36, 0, 136);
+}
+
+body {
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.playbut {
+  display: block;
+  position: relative;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  padding: 1.5em 0;
+  color: var(--text);
+  font:
+    4em / 1 "Josefin Sans",
+    sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: color 0.3s;
+
+  &:hover {
+    color: var(--text-hover);
+  }
+}
+
+.playbut__inner {
+  position: absolute;
+  font-size: 4em;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  text-transform: uppercase;
+  transition: background 0.5s;
+}
+
+.soundbar {
+  filter: url(#filter);
+}
+
+.playbut__text {
+  position: relative;
+  padding: 0.5em 3em 0.5em 1em;
+  height: 2em;
+  line-height: 1.3em;
+}
+
+.playbut__text--stop {
+  margin-top: -2em;
+  visibility: hidden;
+}
+
+.playbut__text--active {
+  animation: visibilityLabelIn 0s ease-in-out 1 forwards;
+
+  @supports (clip-path: polygon(0 0, 1% 1%)) {
+    animation: clipLabelIn 0.7s ease-in-out 1 forwards;
+  }
+}
+
+.playbut__text--inactive {
+  animation: visibilityLabelOut 0s ease-in-out 1 forwards;
+
+  @supports (clip-path: polygon(0 0, 1% 1%)) {
+    animation: clipLabelOut 0.7s ease-in-out 1 forwards;
+  }
+}
+
+.spinner {
+  fill: none;
+  stroke-width: 8px;
+  stroke: var(--text);
+  transition: stroke 0.3s;
+
+  .playbut:hover & {
+    stroke: var(--text-hover);
+  }
+}
+
+.picto {
+  fill: var(--text);
+  transition: fill 0.3s;
+
+  .playbut:hover & {
+    fill: var(--text-hover);
+  }
+}
+
+@keyframes visibilityLabelIn {
+  0% {
+    visibility: hidden;
+  }
+
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes visibilityLabelOut {
+  0% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes clipLabelIn {
+  0% {
+    visibility: visible;
+    clip-path: polygon(65% 0, 80% 0, 80% 100%, 45% 100%);
+  }
+
+  100% {
+    visibility: visible;
+    clip-path: polygon(21% 0, 80% 0, 80% 100%, 1% 100%);
+  }
+}
+
+@keyframes clipLabelOut {
+  0% {
+    visibility: visible;
+    clip-path: polygon(20% 0, 65% 0, 45% 100%, 0 100%);
+  }
+  100% {
+    visibility: hidden;
+    clip-path: polygon(20% 0, 21% 0, 1% 100%, 0% 100%);
+  }
+}
