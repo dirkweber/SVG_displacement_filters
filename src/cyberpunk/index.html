@@ -1,353 +1,626 @@
 <!doctype html>
 <html>
-
-<head>
+  <head>
     <meta charset="utf-8" />
     <title>Cyberpunk</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap"
+      rel="stylesheet"
+    />
     <link href="css/style.css" rel="stylesheet" />
-</head>
+  </head>
 
-<body>
+  <body>
     <nav class="navi">
-        <svg class="navi__glow" id="target" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
-            viewBox="0 0 1024 1024" preserveAspectRatio="none">
-            <defs>
-                <style type="text/css">
-                    .gradient-1,
-                    .gradient-2 {
-                        transform: translateY(0) scale(0.7, 0.5);
-                        transition: transform 0.5s;
-                    }
+      <svg
+        class="navi__glow"
+        id="target"
+        xmlns="http://www.w3.org/2000/svg"
+        width="100%"
+        height="100%"
+        viewBox="0 0 1024 1024"
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <style type="text/css">
+            .gradient-1,
+            .gradient-2 {
+              transform: translateY(0) scale(0.7, 0.5);
+              transition: transform 0.5s;
+            }
 
-                    .gradient-1 {
-                        fill: url(#gradient-1);
-                        animation: animateGlow-1 3.5s ease-in-out infinite;
-                    }
+            .gradient-1 {
+              fill: url(#gradient-1);
+              animation: animateGlow-1 3.5s ease-in-out infinite;
+            }
 
-                    .gradient-2 {
-                        fill: url(#gradient-2);
-                        animation: animateGlow-2 3.5s ease-in-out infinite;
-                    }
+            .gradient-2 {
+              fill: url(#gradient-2);
+              animation: animateGlow-2 3.5s ease-in-out infinite;
+            }
 
-                    .navi:hover .gradient-1 {
-                        transform: scale(1, 1);
-                        animation: animateGlow-1-hover 1s ease-in-out infinite;
-                    }
+            .navi:hover .gradient-1 {
+              transform: scale(1, 1);
+              animation: animateGlow-1-hover 1s ease-in-out infinite;
+            }
 
-                    .navi:hover .gradient-2 {
-                        transform: scale(1, 1);
-                        animation: animateGlow-2-hover 1s ease-in-out infinite;
-                    }
+            .navi:hover .gradient-2 {
+              transform: scale(1, 1);
+              animation: animateGlow-2-hover 1s ease-in-out infinite;
+            }
 
-                    @keyframes animateGlow-1 {
-                        0% {
-                            transform: translateY(-50px) scale(0.7, 0.5);
-                        }
+            @keyframes animateGlow-1 {
+              0% {
+                transform: translateY(-50px) scale(0.7, 0.5);
+              }
 
-                        50% {
-                            transform: translateY(250px) scale(0.7, 0.8);
-                        }
+              50% {
+                transform: translateY(250px) scale(0.7, 0.8);
+              }
 
-                        100% {
-                            transform: translateY(-50px) scale(0.7, 0.5);
-                        }
-                    }
+              100% {
+                transform: translateY(-50px) scale(0.7, 0.5);
+              }
+            }
 
-                    @keyframes animateGlow-1-hover {
-                        0% {
-                            transform: translateY(50px);
-                        }
+            @keyframes animateGlow-1-hover {
+              0% {
+                transform: translateY(50px);
+              }
 
-                        50% {
-                            transform: translateY(-150px) scale(1.5, 1);
-                        }
+              50% {
+                transform: translateY(-150px) scale(1.5, 1);
+              }
 
-                        100% {
-                            transform: translateY(50px);
-                        }
-                    }
+              100% {
+                transform: translateY(50px);
+              }
+            }
 
-                    @keyframes animateGlow-2 {
-                        0% {
-                            transform: translateY(550px) scale(0.7, 0.5);
-                        }
+            @keyframes animateGlow-2 {
+              0% {
+                transform: translateY(550px) scale(0.7, 0.5);
+              }
 
-                        50% {
-                            transform: translateY(0) scale(0.7, 0.8);
-                        }
+              50% {
+                transform: translateY(0) scale(0.7, 0.8);
+              }
 
-                        100% {
-                            transform: translateY(550px) scale(0.7, 0.5);
-                        }
-                    }
+              100% {
+                transform: translateY(550px) scale(0.7, 0.5);
+              }
+            }
 
-                    @keyframes animateGlow-2-hover {
-                        0% {
-                            transform: translateY(-50px);
-                        }
+            @keyframes animateGlow-2-hover {
+              0% {
+                transform: translateY(-50px);
+              }
 
-                        50% {
-                            transform: translateY(150px) scale(1.5, 1);
-                        }
+              50% {
+                transform: translateY(150px) scale(1.5, 1);
+              }
 
-                        100% {
-                            transform: translateY(-50px);
-                        }
-                    }
-                </style>
-                <radialGradient id="gradient-1" cx="0" cy="0.5" r="0.5" color-interpolation="sRGB"
-                    gradientUnits="objectBoundingBox">
-                    <stop offset="0%" style="stop-color: rgb(66, 171, 179); stop-opacity: 1" />
-                    <stop offset="100%" style="stop-color: rgb(66, 171, 179); stop-opacity: 0" />
+              100% {
+                transform: translateY(-50px);
+              }
+            }
+          </style>
+          <radialGradient
+            id="gradient-1"
+            cx="0"
+            cy="0.5"
+            r="0.5"
+            color-interpolation="sRGB"
+            gradientUnits="objectBoundingBox"
+          >
+            <stop offset="0%" style="stop-color: rgb(66, 171, 179); stop-opacity: 1" />
+            <stop offset="100%" style="stop-color: rgb(66, 171, 179); stop-opacity: 0" />
+          </radialGradient>
+          <radialGradient
+            id="gradient-2"
+            cx="0"
+            cy="0.5"
+            r="0.5"
+            color-interpolation="sRGB"
+            gradientUnits="objectBoundingBox"
+          >
+            <stop offset="0%" style="stop-color: rgb(201, 65, 255); stop-opacity: 1" />
+            <stop offset="100%" style="stop-color: rgb(201, 65, 255); stop-opacity: 0" />
+          </radialGradient>
+        </defs>
+        <rect class="gradient-1" width="100%" height="90%" y="10%" />
+        <rect class="gradient-2" width="100%" height="90%" />
+      </svg>
+      <svg
+        class="roboglitchfilter"
+        style="position: absolute; visibility: hidden; pointer-events: none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <filter
+            id="dm-filter--hover"
+            width="140%"
+            height="140%"
+            x="-20%"
+            y="-20%"
+            color-interpolation-filters="sRGB"
+            preserveAspectRatio="none"
+          >
+            <feFlood
+              x="-30%"
+              y="-30%"
+              width="160%"
+              height="160%"
+              flood-color="rgb(128, 0, 128"
+              result="FEIMG-NO-TRANSFORM"
+            />
+
+            <feFlood
+              x="-30%"
+              y="-30%"
+              width="160%"
+              height="6px"
+              flood-color="rgb(256, 0, 128)"
+              result="FEIMG-XMAX"
+            >
+              <animate
+                attributeName="height"
+                values="6px; 1px; 6px"
+                dur="4s"
+                repeatCount="indefinite"
+                begin="0"
+              />
+              <animate
+                attributeName="y"
+                values="0px; 45px; 20px; 28px; 10px; 15px; 40px"
+                dur="2.5s"
+                repeatCount="indefinite"
+                begin="0"
+              />
+            </feFlood>
+            <feFlood
+              x="-30%"
+              y="-30%"
+              width="160%"
+              height="6px"
+              flood-color="rgb(0, 0, 256)"
+              result="FEIMG-XMIN"
+            >
+              <animate
+                attributeName="height"
+                values="6px; 12px; 4px"
+                dur="6s"
+                repeatCount="indefinite"
+                begin="0"
+              />
+              <animate
+                attributeName="y"
+                values="43px; 0px; 10px; 32px; 7px; 18px; 38px; 9px; 20px; 0px; 43px"
+                dur="5s"
+                repeatCount="indefinite"
+                begin="0"
+              />
+            </feFlood>
+            <feMerge result="MERGE">
+              <feMergeNode in="FEIMG-NO-TRANSFORM" />
+              <feMergeNode in="FEIMG-XMAX" />
+              <feMergeNode in="FEIMG-XMIN" />
+            </feMerge>
+            <feDropShadow
+              in="SourceGraphic"
+              dx="0"
+              dy="0"
+              stdDeviation="0"
+              flood-color="red"
+              result="SHADOW_RED"
+            >
+              <animate
+                calcMode="discrete"
+                attributeName="dx"
+                values="0; 0; 0; 0; 2; 0; 5; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; -3; 0; 0; -2; 0; 0; 0; 0; 0; 2; 0; 0; 4; 0; -3; 0; -4; 0; 0; 2; 0; 0; 5; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0"
+                dur="4s"
+                repeatCount="indefinite"
+                begin="0"
+                fill="freeze"
+              />
+              <animate
+                calcMode="discrete"
+                attributeName="dy"
+                values="0; 0; -1; 0; 0; 0; 0; 0; 3; 0; 0; 0; 0; 0; 5; 0; 0; 0; 0; 0; 2; 0; 0; -4; -3; 0; 0; 0; 2; -1; 3; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0"
+                dur="5.5s"
+                repeatCount="indefinite"
+                begin="0"
+                fill="freeze"
+              />
+            </feDropShadow>
+            <feDropShadow
+              in="SourceGraphic"
+              dx="0"
+              dy="0"
+              stdDeviation="0"
+              flood-color="aqua"
+              result="SHADOW_AQUA"
+            >
+              <animate
+                calcMode="discrete"
+                attributeName="dx"
+                values="0; 0; 0; 0; 0; 0; .2; 0; 0; 0; -1; 0; 0; 0; 0; 0; 0; 4; 0; 0; 0; 0; 0; 0; 3; 0; 0; 0; 0; -3; 0; 0; 0; 2; 0; 1; 4; 0; 0; 0; 0; 0; 0; 5; 0; 0; -3; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0"
+                dur="4.5s"
+                repeatCount="indefinite"
+                begin="0"
+                fill="freeze"
+              />
+              <animate
+                calcMode="discrete"
+                attributeName="dy"
+                values="0; 0; 2; 0; 0; 0; 0; 0; 0; 0; -2; 0; 0; 0; -4; 0; 0; 0; 0; -3; 0; 0; 0; 5; 3; 0; 0; 0; 0; 0; 0; 0; -2; 0; 0; 0; 4; 0; 0; 0; 0; 0; 0; 0; 0; 0; -1; 0; 0; 0; 0; 0; 0; 0; 0; 0"
+                dur="5.7s"
+                repeatCount="indefinite"
+                begin="0"
+                fill="freeze"
+              />
+            </feDropShadow>
+            <feBlend in="SHADOW_RED" in2="SHADOW_AQUA" result="BLEND_SHADOW" mode="screen" />
+
+            <feDisplacementMap
+              in="BLEND_SHADOW"
+              in2="MERGE"
+              scale="5"
+              xChannelSelector="R"
+              yChannelSelector="B"
+            >
+              <animate
+                attributeName="scale"
+                values="-5; 2.5; 0; 5; 1.5; 4; -1; -4; 2; -2.5; 15; 3"
+                dur="6s"
+                repeatCount="indefinite"
+                begin="0"
+              />
+            </feDisplacementMap>
+          </filter>
+        </defs>
+      </svg>
+      <ul class="navi__l1 l1">
+        <li class="l1__item">
+          <button
+            class="l1__btn js_activate-subnav"
+            type="button"
+            aria-controls="subnav_1"
+            aria-expanded="false"
+          >
+            <svg
+              class="l1__symbol"
+              width="100%"
+              height="100%"
+              viewBox="0 0 38 45"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <radialGradient
+                  id="glow-1"
+                  cx="0.5"
+                  cy="0.5"
+                  r="0.5"
+                  color-interpolation="sRGB"
+                  gradientUnits="objectBoundingBox"
+                >
+                  <stop offset="70%" style="stop-color: rgb(0, 255, 93); stop-opacity: 1" />
+                  <stop offset="100%" style="stop-color: rgb(0, 255, 93); stop-opacity: 0" />
                 </radialGradient>
-                <radialGradient id="gradient-2" cx="0" cy="0.5" r="0.5" color-interpolation="sRGB"
-                    gradientUnits="objectBoundingBox">
-                    <stop offset="0%" style="stop-color: rgb(201, 65, 255); stop-opacity: 1" />
-                    <stop offset="100%" style="stop-color: rgb(201, 65, 255); stop-opacity: 0" />
+                <radialGradient
+                  id="glow-2"
+                  cx="0.5"
+                  cy="0.5"
+                  r="0.5"
+                  color-interpolation="sRGB"
+                  gradientUnits="objectBoundingBox"
+                >
+                  <stop offset="70%" style="stop-color: rgb(211, 255, 89); stop-opacity: 1" />
+                  <stop offset="100%" style="stop-color: rgb(211, 255, 89); stop-opacity: 0" />
                 </radialGradient>
-            </defs>
-            <rect class="gradient-1" width="100%" height="90%" y="10%" />
-            <rect class="gradient-2" width="100%" height="90%" />
-        </svg>
-        <svg class="roboglitchfilter" style="position: absolute; visibility: hidden; pointer-events: none"
-            xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <filter id="dm-filter--hover" width="140%" height="140%" x="-20%" y="-20%"
-                    color-interpolation-filters="sRGB" preserveAspectRatio="none">
-                    <feFlood x="-30%" y="-30%" width="160%" height="160%" flood-color="rgb(128, 0, 128"
-                        result="FEIMG-NO-TRANSFORM" />
+                <radialGradient
+                  id="glow-3"
+                  cx="0.5"
+                  cy="0.5"
+                  r="0.5"
+                  color-interpolation="sRGB"
+                  gradientUnits="objectBoundingBox"
+                >
+                  <stop offset="70%" style="stop-color: rgb(255, 51, 255); stop-opacity: 1" />
+                  <stop offset="100%" style="stop-color: rgb(255, 51, 255); stop-opacity: 0" />
+                </radialGradient>
+                <radialGradient
+                  id="glow-4"
+                  cx="0.5"
+                  cy="0.5"
+                  r="0.5"
+                  color-interpolation="sRGB"
+                  gradientUnits="objectBoundingBox"
+                >
+                  <stop offset="70%" style="stop-color: rgb(0, 253, 255); stop-opacity: 1" />
+                  <stop offset="100%" style="stop-color: rgb(0, 253, 255); stop-opacity: 0" />
+                </radialGradient>
+              </defs>
+              <circle cx="50%" cy="50%" r="50%" class="glow-1" />
+              <circle cx="50%" cy="50%" r="50%" class="glow-2" />
+              <circle cx="50%" cy="50%" r="50%" class="glow-3" />
+              <circle cx="50%" cy="50%" r="50%" class="glow-4" />
+              <circle cx="50%" cy="50%" r="50%" fill="#093742" />
 
-                    <feFlood x="-30%" y="-30%" width="160%" height="6px" flood-color="rgb(256, 0, 128)"
-                        result="FEIMG-XMAX">
-                        <animate attributeName="height" values="6px; 1px; 6px" dur="4s" repeatCount="indefinite"
-                            begin="0" />
-                        <animate attributeName="y" values="0px; 45px; 20px; 28px; 10px; 15px; 40px" dur="2.5s"
-                            repeatCount="indefinite" begin="0" />
-                    </feFlood>
-                    <feFlood x="-30%" y="-30%" width="160%" height="6px" flood-color="rgb(0, 0, 256)"
-                        result="FEIMG-XMIN">
-                        <animate attributeName="height" values="6px; 12px; 4px" dur="6s" repeatCount="indefinite"
-                            begin="0" />
-                        <animate attributeName="y" values="43px; 0px; 10px; 32px; 7px; 18px; 38px; 9px; 20px; 0px; 43px"
-                            dur="5s" repeatCount="indefinite" begin="0" />
-                    </feFlood>
-                    <feMerge result="MERGE">
-                        <feMergeNode in="FEIMG-NO-TRANSFORM" />
-                        <feMergeNode in="FEIMG-XMAX" />
-                        <feMergeNode in="FEIMG-XMIN" />
-                    </feMerge>
-                    <feDropShadow in="SourceGraphic" dx="0" dy="0" stdDeviation="0" flood-color="red"
-                        result="SHADOW_RED">
-                        <animate calcMode="discrete" attributeName="dx"
-                            values="0; 0; 0; 0; 2; 0; 5; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; -3; 0; 0; -2; 0; 0; 0; 0; 0; 2; 0; 0; 4; 0; -3; 0; -4; 0; 0; 2; 0; 0; 5; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0"
-                            dur="4s" repeatCount="indefinite" begin="0" fill="freeze" />
-                        <animate calcMode="discrete" attributeName="dy"
-                            values="0; 0; -1; 0; 0; 0; 0; 0; 3; 0; 0; 0; 0; 0; 5; 0; 0; 0; 0; 0; 2; 0; 0; -4; -3; 0; 0; 0; 2; -1; 3; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0"
-                            dur="5.5s" repeatCount="indefinite" begin="0" fill="freeze" />
-                    </feDropShadow>
-                    <feDropShadow in="SourceGraphic" dx="0" dy="0" stdDeviation="0" flood-color="aqua"
-                        result="SHADOW_AQUA">
-                        <animate calcMode="discrete" attributeName="dx"
-                            values="0; 0; 0; 0; 0; 0; .2; 0; 0; 0; -1; 0; 0; 0; 0; 0; 0; 4; 0; 0; 0; 0; 0; 0; 3; 0; 0; 0; 0; -3; 0; 0; 0; 2; 0; 1; 4; 0; 0; 0; 0; 0; 0; 5; 0; 0; -3; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0"
-                            dur="4.5s" repeatCount="indefinite" begin="0" fill="freeze" />
-                        <animate calcMode="discrete" attributeName="dy"
-                            values="0; 0; 2; 0; 0; 0; 0; 0; 0; 0; -2; 0; 0; 0; -4; 0; 0; 0; 0; -3; 0; 0; 0; 5; 3; 0; 0; 0; 0; 0; 0; 0; -2; 0; 0; 0; 4; 0; 0; 0; 0; 0; 0; 0; 0; 0; -1; 0; 0; 0; 0; 0; 0; 0; 0; 0"
-                            dur="5.7s" repeatCount="indefinite" begin="0" fill="freeze" />
-                    </feDropShadow>
-                    <feBlend in="SHADOW_RED" in2="SHADOW_AQUA" result="BLEND_SHADOW" mode="screen" />
+              <g class="symbol">
+                <circle
+                  cx="50%"
+                  cy="50%"
+                  r="50%"
+                  fill="transparent"
+                  stroke="white"
+                  stroke-width="3"
+                />
+                <g transform="translate(6, 7) scale(.7, .7)">
+                  <path
+                    d="M35.471,21.171C35.95,21.389 36.397,21.619 36.809,21.861C36.884,21.905 36.962,21.938 37.042,21.961C36.992,22.358 36.931,22.756 36.86,23.158C35.144,32.83 27.793,41.091 18.963,44.301L18.963,44.301C10.181,41.108 2.862,32.921 1.094,23.318C1.102,23.314 1.109,23.309 1.117,23.305C2.241,22.644 3.63,22.07 5.224,21.596C6.335,23.143 8.148,24.15 10.196,24.15C12.464,24.15 14.446,22.913 15.502,21.077L15.502,21.076C16.193,19.882 17.485,19.078 18.963,19.078C20.44,19.078 21.732,19.882 22.423,21.076L22.423,21.077C23.479,22.913 25.461,24.15 27.73,24.15C29.494,24.15 31.084,23.402 32.201,22.205C32.455,22.268 32.72,22.301 32.992,22.301C33.981,22.301 34.869,21.863 35.471,21.171ZM13.894,38.814L24.031,38.814C25.242,38.814 26.366,38.182 26.996,37.147C27.626,36.112 27.67,34.823 27.112,33.747C26.466,32.5 25.767,31.149 25.215,30.085C24.421,28.552 22.838,27.59 21.112,27.59C21.112,27.59 16.813,27.59 16.813,27.59C15.087,27.59 13.504,28.552 12.71,30.085C12.158,31.149 11.459,32.5 10.813,33.747C10.255,34.823 10.299,36.112 10.929,37.147C11.559,38.182 12.683,38.814 13.894,38.814L13.894,38.814ZM24.031,36.814L13.894,36.814C13.381,36.814 12.905,36.546 12.638,36.108C12.371,35.669 12.352,35.123 12.588,34.667C13.235,33.42 13.934,32.069 14.486,31.005C14.936,30.135 15.834,29.59 16.813,29.59L21.112,29.59C22.091,29.59 22.989,30.135 23.439,31.005C23.991,32.069 24.69,33.42 25.337,34.667C25.573,35.123 25.554,35.669 25.287,36.108C25.02,36.546 24.544,36.814 24.031,36.814ZM13.859,34.503C14.39,34.503 14.82,34.933 14.82,35.464C14.82,35.994 14.39,36.424 13.859,36.424C13.329,36.424 12.899,35.994 12.899,35.464C12.899,34.933 13.329,34.503 13.859,34.503ZM16.411,34.503C16.941,34.503 17.372,34.933 17.372,35.464C17.372,35.994 16.941,36.424 16.411,36.424C15.881,36.424 15.45,35.994 15.45,35.464C15.45,34.933 15.881,34.503 16.411,34.503ZM24.066,34.503C24.596,34.503 25.026,34.933 25.026,35.464C25.026,35.994 24.596,36.424 24.066,36.424C23.535,36.424 23.105,35.994 23.105,35.464C23.105,34.933 23.535,34.503 24.066,34.503ZM21.514,34.503C22.044,34.503 22.475,34.933 22.475,35.464C22.475,35.994 22.044,36.424 21.514,36.424C20.984,36.424 20.553,35.994 20.553,35.464C20.553,34.933 20.984,34.503 21.514,34.503ZM18.963,34.503C19.493,34.503 19.923,34.933 19.923,35.464C19.923,35.994 19.493,36.424 18.963,36.424C18.432,36.424 18.002,35.994 18.002,35.464C18.002,34.933 18.432,34.503 18.963,34.503ZM20.368,32.214C20.898,32.214 21.329,32.644 21.329,33.174C21.329,33.705 20.898,34.135 20.368,34.135C19.838,34.135 19.407,33.705 19.407,33.174C19.407,32.644 19.838,32.214 20.368,32.214ZM17.816,32.214C18.347,32.214 18.777,32.644 18.777,33.174C18.777,33.705 18.347,34.135 17.816,34.135C17.286,34.135 16.856,33.705 16.856,33.174C16.856,32.644 17.286,32.214 17.816,32.214ZM15.265,32.214C15.795,32.214 16.225,32.644 16.225,33.174C16.225,33.705 15.795,34.135 15.265,34.135C14.735,34.135 14.304,33.705 14.304,33.174C14.304,32.644 14.735,32.214 15.265,32.214ZM22.919,32.214C23.45,32.214 23.88,32.644 23.88,33.174C23.88,33.705 23.45,34.135 22.919,34.135C22.389,34.135 21.959,33.705 21.959,33.174C21.959,32.644 22.389,32.214 22.919,32.214ZM21.622,29.98C22.153,29.98 22.583,30.41 22.583,30.94C22.583,31.47 22.153,31.901 21.622,31.901C21.092,31.901 20.662,31.47 20.662,30.94C20.662,30.41 21.092,29.98 21.622,29.98ZM19.071,29.98C19.601,29.98 20.032,30.41 20.032,30.94C20.032,31.47 19.601,31.901 19.071,31.901C18.541,31.901 18.11,31.47 18.11,30.94C18.11,30.41 18.541,29.98 19.071,29.98ZM16.519,29.98C17.05,29.98 17.48,30.41 17.48,30.94C17.48,31.47 17.05,31.901 16.519,31.901C15.989,31.901 15.559,31.47 15.559,30.94C15.559,30.41 15.989,29.98 16.519,29.98ZM7.249,18.033C7.249,16.282 8.67,14.861 10.42,14.861C12.171,14.861 13.592,16.282 13.592,18.033C13.592,19.783 12.171,21.204 10.42,21.204C8.67,21.204 7.249,19.783 7.249,18.033ZM29.984,20.338C29.416,20.875 28.649,21.204 27.807,21.204C26.056,21.204 24.635,19.783 24.635,18.033C24.635,16.282 26.056,14.861 27.807,14.861C27.893,14.861 27.978,14.865 28.062,14.871C28.361,15.976 29.136,16.885 30.153,17.364C29.869,17.849 29.707,18.414 29.707,19.016C29.707,19.486 29.806,19.934 29.984,20.338ZM34.815,16.284C35.349,15.62 35.668,14.778 35.668,13.861C35.668,11.726 33.934,9.992 31.799,9.992C30.356,9.992 29.096,10.783 28.431,11.955C28.2,11.929 27.967,11.915 27.73,11.915C25.461,11.915 23.479,13.153 22.423,14.989L22.423,14.99C21.732,16.184 20.44,16.988 18.963,16.988C17.485,16.988 16.193,16.184 15.502,14.99L15.502,14.989C14.446,13.153 12.464,11.915 10.196,11.915C6.819,11.915 4.078,14.656 4.078,18.033C4.078,18.64 4.167,19.227 4.332,19.781C3.009,20.191 1.822,20.667 0.798,21.197C-0.29,9.655 7.46,0.584 18.848,0.584L19.078,0.584C30.001,0.584 37.577,8.931 37.216,19.8C36.912,19.64 36.594,19.485 36.262,19.335C36.272,19.23 36.277,19.124 36.277,19.016C36.277,17.877 35.697,16.873 34.815,16.284ZM32.992,17.731C33.701,17.731 34.277,18.307 34.277,19.016C34.277,19.726 33.701,20.301 32.992,20.301C32.283,20.301 31.707,19.726 31.707,19.016C31.707,18.307 32.283,17.731 32.992,17.731ZM10.304,16.095C9.428,15.893 8.731,16.214 8.358,16.76C7.985,17.306 7.936,18.077 8.356,18.776C8.806,17.54 9.24,16.926 10.304,16.095ZM27.746,16.095C26.87,15.893 26.173,16.214 25.8,16.76C25.427,17.306 25.378,18.077 25.798,18.776C26.248,17.54 26.682,16.926 27.746,16.095ZM31.799,11.992C32.83,11.992 33.668,12.829 33.668,13.861C33.668,14.893 32.83,15.731 31.799,15.731C30.767,15.731 29.929,14.893 29.929,13.861C29.929,12.829 30.767,11.992 31.799,11.992Z"
+                    style="fill: white"
+                  />
+                </g>
+              </g>
+            </svg>
+          </button>
+        </li>
+        <li class="l1__item">
+          <button
+            class="l1__btn js_activate-subnav"
+            type="button"
+            aria-controls="subnav_2"
+            aria-expanded="false"
+          >
+            <svg
+              class="l1__symbol"
+              width="100%"
+              height="100%"
+              viewBox="0 0 43 38"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              style="fill-rule: evenodd"
+            >
+              <circle cx="50%" cy="50%" r="50%" class="glow-1" />
+              <circle cx="50%" cy="50%" r="50%" class="glow-2" />
+              <circle cx="50%" cy="50%" r="50%" class="glow-3" />
+              <circle cx="50%" cy="50%" r="50%" class="glow-4" />
+              <circle cx="50%" cy="50%" r="50%" fill="#093742" />
 
-                    <feDisplacementMap in="BLEND_SHADOW" in2="MERGE" scale="5" xChannelSelector="R"
-                        yChannelSelector="B">
-                        <animate attributeName="scale" values="-5; 2.5; 0; 5; 1.5; 4; -1; -4; 2; -2.5; 15; 3" dur="6s"
-                            repeatCount="indefinite" begin="0" />
-                    </feDisplacementMap>
-                </filter>
-            </defs>
-        </svg>
-        <ul class="navi__l1 l1">
-            <li class="l1__item">
-                <button class="l1__btn js_activate-subnav" type="button" aria-controls="subnav_1" aria-expanded="false">
-                    <svg class="l1__symbol" width="100%" height="100%" viewBox="0 0 38 45" version="1.1"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <defs>
+              <g class="symbol">
+                <circle
+                  cx="50%"
+                  cy="50%"
+                  r="50%"
+                  fill="transparent"
+                  stroke="white"
+                  stroke-width="3"
+                />
+                <g transform="translate(7, 5) scale(.7, .7)">
+                  <path
+                    d="M20.882,21.283L20.881,21.283L20.881,23.468L21.757,23.468L21.757,21.283L21.941,21.28C22.858,21.263 23.695,21.209 24.463,21.123C25.081,22.434 26.373,23.365 27.89,23.468L28.453,23.468C30.584,23.323 32.27,21.547 32.27,19.379C32.27,18.945 32.202,18.526 32.076,18.133C32.566,17.735 33.007,17.335 33.439,16.953C34.763,15.783 35.986,14.793 38.398,14.769C39.147,16.674 39.577,18.864 39.577,21.362C39.577,28.554 33.878,32.74 31.162,30.383L30.418,33.233C30.099,34.455 29.097,35.454 27.752,35.861C26.273,36.308 24.256,36.918 22.905,37.327C22.409,37.477 21.897,37.572 21.379,37.611L21.302,37.614L21.259,37.611C20.741,37.572 20.229,37.477 19.733,37.327C18.382,36.918 16.365,36.308 14.886,35.861C13.541,35.454 12.539,34.455 12.22,33.233L11.476,30.383C8.76,32.74 3.062,28.554 3.062,21.362C3.062,18.864 3.491,16.674 4.24,14.769C6.652,14.793 7.875,15.783 9.199,16.953C9.631,17.335 10.073,17.735 10.562,18.133C10.436,18.526 10.368,18.945 10.368,19.379C10.368,21.547 12.054,23.323 14.185,23.468L14.748,23.468C16.265,23.365 17.557,22.434 18.175,21.123C18.994,21.215 19.892,21.27 20.882,21.283ZM19.933,24.133C19.922,24.209 19.918,24.288 19.922,24.369C19.922,24.369 20.518,35.657 20.518,35.657C20.548,36.234 20.969,36.725 21.485,36.725C22.002,36.725 22.422,36.234 22.453,35.657C22.453,35.657 23.048,24.369 23.048,24.369C23.05,24.326 23.05,24.284 23.048,24.242C22.307,24.102 21.601,24.041 20.979,24.041C20.947,24.041 20.914,24.041 20.881,24.042L20.881,24.051C20.579,24.064 20.261,24.091 19.933,24.133ZM19.045,24.283C18.338,24.43 17.603,24.649 16.88,24.958L17.954,34.779C18.017,35.353 18.465,35.82 18.98,35.791C19.239,35.776 19.467,35.639 19.629,35.434L19.048,24.415C19.046,24.371 19.045,24.327 19.045,24.283ZM23.921,24.442C24.631,24.633 25.357,24.9 26.058,25.257L25.016,34.779C24.953,35.353 24.506,35.82 23.99,35.791C23.731,35.776 23.504,35.639 23.341,35.434L23.921,24.442ZM26.887,25.732C27.467,26.104 28.017,26.548 28.514,27.073L27.283,33.906C27.18,34.475 26.702,34.909 26.189,34.845C26.086,34.831 25.989,34.799 25.9,34.751L26.887,25.732ZM16.043,25.361C15.453,25.678 14.883,26.062 14.357,26.522L15.688,33.906C15.79,34.475 16.269,34.909 16.781,34.845C16.885,34.831 16.982,34.799 17.07,34.751L16.043,25.361ZM29.243,27.962C29.519,28.35 29.767,28.773 29.982,29.233C30.034,29.345 30.09,29.451 30.148,29.552L29.232,33.012C29.095,33.53 28.646,33.906 28.178,33.875L29.243,27.962ZM13.603,27.271C13.229,27.693 12.889,28.165 12.594,28.69L13.738,33.012C13.875,33.53 14.325,33.906 14.792,33.875L13.603,27.271ZM40.146,15.065C40.986,15.395 41.704,16.178 41.897,17.065L42.604,20.3C42.848,21.419 42.168,22.291 41.08,22.279C41.099,21.979 41.109,21.673 41.109,21.362C41.109,19.021 40.762,16.927 40.146,15.065ZM2.482,15.095C1.872,16.948 1.529,19.033 1.529,21.362C1.529,21.673 1.539,21.979 1.558,22.279C0.506,22.257 -0.142,21.397 0.097,20.3L0.804,17.065C0.992,16.204 1.674,15.441 2.482,15.095ZM14.466,17.033C15.761,17.033 16.813,18.084 16.813,19.379C16.813,20.675 15.761,21.726 14.466,21.726C13.171,21.726 12.119,20.675 12.119,19.379C12.119,18.084 13.171,17.033 14.466,17.033ZM28.172,17.033C29.467,17.033 30.519,18.084 30.519,19.379C30.519,20.675 29.467,21.726 28.172,21.726C26.877,21.726 25.825,20.675 25.825,19.379C25.825,18.084 26.877,17.033 28.172,17.033ZM10.934,17.302C10.524,16.963 10.148,16.623 9.779,16.297C8.373,15.055 7.06,14.019 4.611,13.904C7.755,7.144 15.076,4.279 20.881,4.142L20.881,20.407C20.004,20.396 19.201,20.349 18.467,20.272C18.53,19.984 18.564,19.686 18.564,19.379C18.564,17.118 16.728,15.282 14.466,15.282C12.962,15.282 11.647,16.093 10.934,17.302ZM24.171,20.272C23.437,20.349 22.634,20.396 21.757,20.407L21.757,4.142C27.562,4.279 34.883,7.144 38.027,13.904C35.578,14.019 34.265,15.055 32.859,16.297C32.49,16.623 32.114,16.963 31.704,17.302C30.991,16.093 29.676,15.282 28.172,15.282C25.91,15.282 24.074,17.118 24.074,19.379C24.074,19.686 24.108,19.984 24.171,20.272ZM17.875,2.891C17.886,1.77 18.799,0.863 19.923,0.863L23.122,0.863C24.252,0.863 25.17,1.781 25.17,2.911C25.17,2.928 25.169,2.944 25.169,2.961C23.847,2.72 22.548,2.604 21.319,2.604C20.216,2.604 19.057,2.697 17.875,2.891Z"
+                    style="fill: white"
+                  />
+                </g>
+              </g>
+            </svg>
+          </button>
+        </li>
+        <li class="l1__item">
+          <button
+            class="l1__btn js_activate-subnav"
+            type="button"
+            aria-controls="subnav_3"
+            aria-expanded="false"
+          >
+            <svg
+              class="l1__symbol"
+              width="100%"
+              height="100%"
+              viewBox="0 0 43 38"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              style="fill-rule: evenodd"
+            >
+              <circle cx="50%" cy="50%" r="50%" class="glow-1" />
+              <circle cx="50%" cy="50%" r="50%" class="glow-2" />
+              <circle cx="50%" cy="50%" r="50%" class="glow-3" />
+              <circle cx="50%" cy="50%" r="50%" class="glow-4" />
+              <circle cx="50%" cy="50%" r="50%" fill="#093742" />
 
-                            <radialGradient id="glow-1" cx="0.5" cy="0.5" r="0.5" color-interpolation="sRGB"
-                                gradientUnits="objectBoundingBox">
-                                <stop offset="70%" style="stop-color: rgb(0, 255, 93); stop-opacity: 1" />
-                                <stop offset="100%" style="stop-color: rgb(0, 255, 93); stop-opacity: 0" />
-                            </radialGradient>
-                            <radialGradient id="glow-2" cx="0.5" cy="0.5" r="0.5" color-interpolation="sRGB"
-                                gradientUnits="objectBoundingBox">
-                                <stop offset="70%" style="stop-color: rgb(211, 255, 89); stop-opacity: 1" />
-                                <stop offset="100%" style="stop-color: rgb(211, 255, 89); stop-opacity: 0" />
-                            </radialGradient>
-                            <radialGradient id="glow-3" cx="0.5" cy="0.5" r="0.5" color-interpolation="sRGB"
-                                gradientUnits="objectBoundingBox">
-                                <stop offset="70%" style="stop-color: rgb(255, 51, 255); stop-opacity: 1" />
-                                <stop offset="100%" style="stop-color: rgb(255, 51, 255); stop-opacity: 0" />
-                            </radialGradient>
-                            <radialGradient id="glow-4" cx="0.5" cy="0.5" r="0.5" color-interpolation="sRGB"
-                                gradientUnits="objectBoundingBox">
-                                <stop offset="70%" style="stop-color: rgb(0, 253, 255); stop-opacity: 1" />
-                                <stop offset="100%" style="stop-color: rgb(0, 253, 255); stop-opacity: 0" />
-                            </radialGradient>
-                        </defs>
-                        <circle cx="50%" cy="50%" r="50%" class="glow-1" />
-                        <circle cx="50%" cy="50%" r="50%" class="glow-2" />
-                        <circle cx="50%" cy="50%" r="50%" class="glow-3" />
-                        <circle cx="50%" cy="50%" r="50%" class="glow-4" />
-                        <circle cx="50%" cy="50%" r="50%" fill="#093742" />
-
-                        <g class="symbol">
-                            <circle cx="50%" cy="50%" r="50%" fill="transparent" stroke="white" stroke-width="3" />
-                            <g transform="translate(6, 7) scale(.7, .7)">
-                                <path
-                                    d="M35.471,21.171C35.95,21.389 36.397,21.619 36.809,21.861C36.884,21.905 36.962,21.938 37.042,21.961C36.992,22.358 36.931,22.756 36.86,23.158C35.144,32.83 27.793,41.091 18.963,44.301L18.963,44.301C10.181,41.108 2.862,32.921 1.094,23.318C1.102,23.314 1.109,23.309 1.117,23.305C2.241,22.644 3.63,22.07 5.224,21.596C6.335,23.143 8.148,24.15 10.196,24.15C12.464,24.15 14.446,22.913 15.502,21.077L15.502,21.076C16.193,19.882 17.485,19.078 18.963,19.078C20.44,19.078 21.732,19.882 22.423,21.076L22.423,21.077C23.479,22.913 25.461,24.15 27.73,24.15C29.494,24.15 31.084,23.402 32.201,22.205C32.455,22.268 32.72,22.301 32.992,22.301C33.981,22.301 34.869,21.863 35.471,21.171ZM13.894,38.814L24.031,38.814C25.242,38.814 26.366,38.182 26.996,37.147C27.626,36.112 27.67,34.823 27.112,33.747C26.466,32.5 25.767,31.149 25.215,30.085C24.421,28.552 22.838,27.59 21.112,27.59C21.112,27.59 16.813,27.59 16.813,27.59C15.087,27.59 13.504,28.552 12.71,30.085C12.158,31.149 11.459,32.5 10.813,33.747C10.255,34.823 10.299,36.112 10.929,37.147C11.559,38.182 12.683,38.814 13.894,38.814L13.894,38.814ZM24.031,36.814L13.894,36.814C13.381,36.814 12.905,36.546 12.638,36.108C12.371,35.669 12.352,35.123 12.588,34.667C13.235,33.42 13.934,32.069 14.486,31.005C14.936,30.135 15.834,29.59 16.813,29.59L21.112,29.59C22.091,29.59 22.989,30.135 23.439,31.005C23.991,32.069 24.69,33.42 25.337,34.667C25.573,35.123 25.554,35.669 25.287,36.108C25.02,36.546 24.544,36.814 24.031,36.814ZM13.859,34.503C14.39,34.503 14.82,34.933 14.82,35.464C14.82,35.994 14.39,36.424 13.859,36.424C13.329,36.424 12.899,35.994 12.899,35.464C12.899,34.933 13.329,34.503 13.859,34.503ZM16.411,34.503C16.941,34.503 17.372,34.933 17.372,35.464C17.372,35.994 16.941,36.424 16.411,36.424C15.881,36.424 15.45,35.994 15.45,35.464C15.45,34.933 15.881,34.503 16.411,34.503ZM24.066,34.503C24.596,34.503 25.026,34.933 25.026,35.464C25.026,35.994 24.596,36.424 24.066,36.424C23.535,36.424 23.105,35.994 23.105,35.464C23.105,34.933 23.535,34.503 24.066,34.503ZM21.514,34.503C22.044,34.503 22.475,34.933 22.475,35.464C22.475,35.994 22.044,36.424 21.514,36.424C20.984,36.424 20.553,35.994 20.553,35.464C20.553,34.933 20.984,34.503 21.514,34.503ZM18.963,34.503C19.493,34.503 19.923,34.933 19.923,35.464C19.923,35.994 19.493,36.424 18.963,36.424C18.432,36.424 18.002,35.994 18.002,35.464C18.002,34.933 18.432,34.503 18.963,34.503ZM20.368,32.214C20.898,32.214 21.329,32.644 21.329,33.174C21.329,33.705 20.898,34.135 20.368,34.135C19.838,34.135 19.407,33.705 19.407,33.174C19.407,32.644 19.838,32.214 20.368,32.214ZM17.816,32.214C18.347,32.214 18.777,32.644 18.777,33.174C18.777,33.705 18.347,34.135 17.816,34.135C17.286,34.135 16.856,33.705 16.856,33.174C16.856,32.644 17.286,32.214 17.816,32.214ZM15.265,32.214C15.795,32.214 16.225,32.644 16.225,33.174C16.225,33.705 15.795,34.135 15.265,34.135C14.735,34.135 14.304,33.705 14.304,33.174C14.304,32.644 14.735,32.214 15.265,32.214ZM22.919,32.214C23.45,32.214 23.88,32.644 23.88,33.174C23.88,33.705 23.45,34.135 22.919,34.135C22.389,34.135 21.959,33.705 21.959,33.174C21.959,32.644 22.389,32.214 22.919,32.214ZM21.622,29.98C22.153,29.98 22.583,30.41 22.583,30.94C22.583,31.47 22.153,31.901 21.622,31.901C21.092,31.901 20.662,31.47 20.662,30.94C20.662,30.41 21.092,29.98 21.622,29.98ZM19.071,29.98C19.601,29.98 20.032,30.41 20.032,30.94C20.032,31.47 19.601,31.901 19.071,31.901C18.541,31.901 18.11,31.47 18.11,30.94C18.11,30.41 18.541,29.98 19.071,29.98ZM16.519,29.98C17.05,29.98 17.48,30.41 17.48,30.94C17.48,31.47 17.05,31.901 16.519,31.901C15.989,31.901 15.559,31.47 15.559,30.94C15.559,30.41 15.989,29.98 16.519,29.98ZM7.249,18.033C7.249,16.282 8.67,14.861 10.42,14.861C12.171,14.861 13.592,16.282 13.592,18.033C13.592,19.783 12.171,21.204 10.42,21.204C8.67,21.204 7.249,19.783 7.249,18.033ZM29.984,20.338C29.416,20.875 28.649,21.204 27.807,21.204C26.056,21.204 24.635,19.783 24.635,18.033C24.635,16.282 26.056,14.861 27.807,14.861C27.893,14.861 27.978,14.865 28.062,14.871C28.361,15.976 29.136,16.885 30.153,17.364C29.869,17.849 29.707,18.414 29.707,19.016C29.707,19.486 29.806,19.934 29.984,20.338ZM34.815,16.284C35.349,15.62 35.668,14.778 35.668,13.861C35.668,11.726 33.934,9.992 31.799,9.992C30.356,9.992 29.096,10.783 28.431,11.955C28.2,11.929 27.967,11.915 27.73,11.915C25.461,11.915 23.479,13.153 22.423,14.989L22.423,14.99C21.732,16.184 20.44,16.988 18.963,16.988C17.485,16.988 16.193,16.184 15.502,14.99L15.502,14.989C14.446,13.153 12.464,11.915 10.196,11.915C6.819,11.915 4.078,14.656 4.078,18.033C4.078,18.64 4.167,19.227 4.332,19.781C3.009,20.191 1.822,20.667 0.798,21.197C-0.29,9.655 7.46,0.584 18.848,0.584L19.078,0.584C30.001,0.584 37.577,8.931 37.216,19.8C36.912,19.64 36.594,19.485 36.262,19.335C36.272,19.23 36.277,19.124 36.277,19.016C36.277,17.877 35.697,16.873 34.815,16.284ZM32.992,17.731C33.701,17.731 34.277,18.307 34.277,19.016C34.277,19.726 33.701,20.301 32.992,20.301C32.283,20.301 31.707,19.726 31.707,19.016C31.707,18.307 32.283,17.731 32.992,17.731ZM10.304,16.095C9.428,15.893 8.731,16.214 8.358,16.76C7.985,17.306 7.936,18.077 8.356,18.776C8.806,17.54 9.24,16.926 10.304,16.095ZM27.746,16.095C26.87,15.893 26.173,16.214 25.8,16.76C25.427,17.306 25.378,18.077 25.798,18.776C26.248,17.54 26.682,16.926 27.746,16.095ZM31.799,11.992C32.83,11.992 33.668,12.829 33.668,13.861C33.668,14.893 32.83,15.731 31.799,15.731C30.767,15.731 29.929,14.893 29.929,13.861C29.929,12.829 30.767,11.992 31.799,11.992Z"
-                                    style="fill: white" />
-                            </g>
-                        </g>
-                    </svg>
-                </button>
+              <g class="symbol">
+                <circle
+                  cx="50%"
+                  cy="50%"
+                  r="50%"
+                  fill="transparent"
+                  stroke="white"
+                  stroke-width="3"
+                />
+                <g transform="translate(5.7, 8) scale(.65, .65)">
+                  <path
+                    d="M17.592,31.425C19.634,30.879 21.985,30.57 24.484,30.57C26.983,30.57 29.333,30.879 31.376,31.425C29.318,31.956 26.973,32.257 24.484,32.257C21.995,32.257 19.649,31.956 17.592,31.425ZM4.45,21.673C5.939,19.297 8.096,18.74 10.482,18.115C11.33,17.892 12.206,17.665 13.096,17.37C13.129,17.362 13.163,17.352 13.199,17.34C16.179,16.358 17.813,16.201 18.651,16.353C18.906,16.399 19.168,16.423 19.436,16.423C21.853,16.423 23.815,14.46 23.815,12.043C23.815,11.244 23.48,10.262 23.242,9.836C22.746,8.948 22.736,8.264 22.884,7.486C23.22,6.416 23.427,5.344 23.523,4.29L25.355,4.29C25.447,5.297 25.639,6.321 25.95,7.343C26.126,8.182 26.146,8.894 25.621,9.836C25.383,10.262 25.047,11.244 25.047,12.043C25.047,14.46 27.009,16.423 29.427,16.423C29.694,16.423 29.956,16.399 30.211,16.353C31.049,16.201 32.684,16.358 35.664,17.34C35.719,17.358 35.771,17.372 35.819,17.383C36.697,17.671 37.56,17.896 38.396,18.115C40.825,18.751 43.017,19.318 44.508,21.804L44.347,22.615C43.602,25.237 42.098,27.643 39.93,29.487C38.894,30.367 37.735,31.167 36.46,31.873C36.181,32.031 35.855,32.05 35.568,31.928C35.281,31.807 35.067,31.559 34.988,31.258C34.811,30.571 34.717,29.849 34.717,29.105C34.717,23.457 30.132,18.871 24.484,18.871C18.836,18.871 14.25,23.457 14.25,29.105C14.25,29.851 14.156,30.574 13.996,31.27C13.915,31.574 13.698,31.823 13.408,31.946C13.115,32.07 12.782,32.05 12.506,31.893C11.241,31.173 10.08,30.373 9.054,29.48C6.864,27.617 5.354,25.188 4.617,22.543L4.45,21.673ZM15.86,28.561C18.252,27.676 21.243,27.157 24.484,27.157C27.725,27.157 30.716,27.676 33.108,28.561C33.119,28.741 33.125,28.922 33.125,29.105C33.125,29.516 33.149,29.922 33.197,30.321C30.724,29.477 27.722,28.977 24.484,28.977C21.246,28.977 18.245,29.477 15.773,30.32C15.818,29.922 15.843,29.516 15.843,29.105C15.843,28.922 15.848,28.741 15.86,28.561ZM17.142,24.548C19.286,23.923 21.799,23.567 24.484,23.567C27.168,23.567 29.682,23.923 31.825,24.548C32.252,25.234 32.585,25.984 32.808,26.78C30.412,26.014 27.554,25.564 24.484,25.564C21.414,25.564 18.556,26.014 16.16,26.78C16.382,25.984 16.715,25.234 17.142,24.548ZM18.927,22.489C20.43,21.226 22.369,20.464 24.484,20.464C26.599,20.464 28.537,21.226 30.04,22.489C28.318,22.157 26.444,21.974 24.484,21.974C22.523,21.974 20.649,22.157 18.927,22.489ZM27.112,0.258L27.186,0.265C34.86,1.273 41.427,6.52 44.024,13.971C44.078,14.124 44.131,14.28 44.196,14.431C44.748,16.13 44.96,17.881 44.858,19.598C43.222,17.796 41.124,17.184 38.8,16.574C37.358,16.196 35.822,15.814 34.278,15.047C33.381,14.378 33.52,13.663 33.639,13.248C33.748,12.865 33.807,12.461 33.807,12.043C33.807,10.263 32.75,8.726 31.216,8.055C28.7,6.954 27.539,7.457 26.953,4.292C26.809,2.891 26.882,1.525 27.112,0.258ZM21.768,0.269C21.949,1.269 22.032,2.33 21.987,3.422L21.943,4.1C21.369,7.478 20.212,6.932 17.646,8.055C16.112,8.726 15.056,10.263 15.056,12.043C15.056,12.461 15.114,12.865 15.224,13.248C15.344,13.668 15.484,14.395 14.553,15.07C13.024,15.822 11.505,16.2 10.078,16.574C7.801,17.171 5.74,17.771 4.119,19.49C4.032,17.799 4.251,16.076 4.797,14.404C4.845,14.259 4.893,14.114 4.943,13.97C7.53,6.548 14.059,1.312 21.698,0.276L21.768,0.269ZM42.324,7.423L43.63,7.423C44.124,7.423 44.692,7.734 44.899,8.117L47.808,13.526C48.014,13.909 47.78,14.22 47.286,14.22L45.799,14.22C45.767,14.114 45.734,14.009 45.699,13.903L45.669,13.826C45.614,13.702 45.573,13.575 45.529,13.448C44.761,11.246 43.672,9.223 42.324,7.423ZM6.644,7.423C5.296,9.222 4.206,11.245 3.439,13.448C3.385,13.602 3.334,13.755 3.284,13.909C3.25,14.013 3.217,14.116 3.186,14.22L1.415,14.22C0.921,14.22 0.687,13.909 0.893,13.526L3.802,8.117C4.009,7.734 4.577,7.423 5.071,7.423L6.644,7.423ZM21.399,11.645C21.348,11.281 21.011,11.027 20.648,11.078L18.115,11.432C17.751,11.483 17.497,11.82 17.548,12.183C17.599,12.547 17.935,12.801 18.299,12.75L20.832,12.396C21.196,12.345 21.449,12.008 21.399,11.645ZM27.464,11.645C27.515,11.281 27.851,11.027 28.215,11.078L30.748,11.432C31.111,11.483 31.365,11.82 31.314,12.183C31.264,12.547 30.927,12.801 30.563,12.75L28.03,12.396C27.667,12.345 27.413,12.008 27.464,11.645ZM23.356,0.119C23.73,0.099 24.106,0.089 24.483,0.089C24.831,0.089 25.177,0.097 25.522,0.115C25.38,0.943 25.298,1.809 25.29,2.697L23.588,2.697C23.58,1.811 23.498,0.947 23.356,0.119Z"
+                    style="fill: white"
+                  />
+                </g>
+              </g>
+            </svg>
+          </button>
+        </li>
+      </ul>
+      <svg class="navi__l2" id="subnav-wrapper">
+        <g id="subNavContainer">
+          <rect width="100%" height="100%" fill="black" fill-opacity="0" />
+        </g>
+        <foreignObject width="100%" height="100%" id="subnav_1" class="navi__expanded-wrapper">
+          <ul class="l2" xmlns="http://www.w3.org/1999/xhtml">
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="Neuromancer by William Gibson at Wikipedia"
+                href="https://en.wikipedia.org/wiki/Neuromancer"
+                target="novels"
+                rel="noopener"
+                >Neuromancer</a
+              >
             </li>
-            <li class="l1__item">
-                <button class="l1__btn js_activate-subnav" type="button" aria-controls="subnav_2" aria-expanded="false">
-                    <svg class="l1__symbol" width="100%" height="100%" viewBox="0 0 43 38" version="1.1"
-                        xmlns="http://www.w3.org/2000/svg" style="fill-rule: evenodd">
-                        <circle cx="50%" cy="50%" r="50%" class="glow-1" />
-                        <circle cx="50%" cy="50%" r="50%" class="glow-2" />
-                        <circle cx="50%" cy="50%" r="50%" class="glow-3" />
-                        <circle cx="50%" cy="50%" r="50%" class="glow-4" />
-                        <circle cx="50%" cy="50%" r="50%" fill="#093742" />
-
-                        <g class="symbol">
-                            <circle cx="50%" cy="50%" r="50%" fill="transparent" stroke="white" stroke-width="3" />
-                            <g transform="translate(7, 5) scale(.7, .7)">
-                                <path
-                                    d="M20.882,21.283L20.881,21.283L20.881,23.468L21.757,23.468L21.757,21.283L21.941,21.28C22.858,21.263 23.695,21.209 24.463,21.123C25.081,22.434 26.373,23.365 27.89,23.468L28.453,23.468C30.584,23.323 32.27,21.547 32.27,19.379C32.27,18.945 32.202,18.526 32.076,18.133C32.566,17.735 33.007,17.335 33.439,16.953C34.763,15.783 35.986,14.793 38.398,14.769C39.147,16.674 39.577,18.864 39.577,21.362C39.577,28.554 33.878,32.74 31.162,30.383L30.418,33.233C30.099,34.455 29.097,35.454 27.752,35.861C26.273,36.308 24.256,36.918 22.905,37.327C22.409,37.477 21.897,37.572 21.379,37.611L21.302,37.614L21.259,37.611C20.741,37.572 20.229,37.477 19.733,37.327C18.382,36.918 16.365,36.308 14.886,35.861C13.541,35.454 12.539,34.455 12.22,33.233L11.476,30.383C8.76,32.74 3.062,28.554 3.062,21.362C3.062,18.864 3.491,16.674 4.24,14.769C6.652,14.793 7.875,15.783 9.199,16.953C9.631,17.335 10.073,17.735 10.562,18.133C10.436,18.526 10.368,18.945 10.368,19.379C10.368,21.547 12.054,23.323 14.185,23.468L14.748,23.468C16.265,23.365 17.557,22.434 18.175,21.123C18.994,21.215 19.892,21.27 20.882,21.283ZM19.933,24.133C19.922,24.209 19.918,24.288 19.922,24.369C19.922,24.369 20.518,35.657 20.518,35.657C20.548,36.234 20.969,36.725 21.485,36.725C22.002,36.725 22.422,36.234 22.453,35.657C22.453,35.657 23.048,24.369 23.048,24.369C23.05,24.326 23.05,24.284 23.048,24.242C22.307,24.102 21.601,24.041 20.979,24.041C20.947,24.041 20.914,24.041 20.881,24.042L20.881,24.051C20.579,24.064 20.261,24.091 19.933,24.133ZM19.045,24.283C18.338,24.43 17.603,24.649 16.88,24.958L17.954,34.779C18.017,35.353 18.465,35.82 18.98,35.791C19.239,35.776 19.467,35.639 19.629,35.434L19.048,24.415C19.046,24.371 19.045,24.327 19.045,24.283ZM23.921,24.442C24.631,24.633 25.357,24.9 26.058,25.257L25.016,34.779C24.953,35.353 24.506,35.82 23.99,35.791C23.731,35.776 23.504,35.639 23.341,35.434L23.921,24.442ZM26.887,25.732C27.467,26.104 28.017,26.548 28.514,27.073L27.283,33.906C27.18,34.475 26.702,34.909 26.189,34.845C26.086,34.831 25.989,34.799 25.9,34.751L26.887,25.732ZM16.043,25.361C15.453,25.678 14.883,26.062 14.357,26.522L15.688,33.906C15.79,34.475 16.269,34.909 16.781,34.845C16.885,34.831 16.982,34.799 17.07,34.751L16.043,25.361ZM29.243,27.962C29.519,28.35 29.767,28.773 29.982,29.233C30.034,29.345 30.09,29.451 30.148,29.552L29.232,33.012C29.095,33.53 28.646,33.906 28.178,33.875L29.243,27.962ZM13.603,27.271C13.229,27.693 12.889,28.165 12.594,28.69L13.738,33.012C13.875,33.53 14.325,33.906 14.792,33.875L13.603,27.271ZM40.146,15.065C40.986,15.395 41.704,16.178 41.897,17.065L42.604,20.3C42.848,21.419 42.168,22.291 41.08,22.279C41.099,21.979 41.109,21.673 41.109,21.362C41.109,19.021 40.762,16.927 40.146,15.065ZM2.482,15.095C1.872,16.948 1.529,19.033 1.529,21.362C1.529,21.673 1.539,21.979 1.558,22.279C0.506,22.257 -0.142,21.397 0.097,20.3L0.804,17.065C0.992,16.204 1.674,15.441 2.482,15.095ZM14.466,17.033C15.761,17.033 16.813,18.084 16.813,19.379C16.813,20.675 15.761,21.726 14.466,21.726C13.171,21.726 12.119,20.675 12.119,19.379C12.119,18.084 13.171,17.033 14.466,17.033ZM28.172,17.033C29.467,17.033 30.519,18.084 30.519,19.379C30.519,20.675 29.467,21.726 28.172,21.726C26.877,21.726 25.825,20.675 25.825,19.379C25.825,18.084 26.877,17.033 28.172,17.033ZM10.934,17.302C10.524,16.963 10.148,16.623 9.779,16.297C8.373,15.055 7.06,14.019 4.611,13.904C7.755,7.144 15.076,4.279 20.881,4.142L20.881,20.407C20.004,20.396 19.201,20.349 18.467,20.272C18.53,19.984 18.564,19.686 18.564,19.379C18.564,17.118 16.728,15.282 14.466,15.282C12.962,15.282 11.647,16.093 10.934,17.302ZM24.171,20.272C23.437,20.349 22.634,20.396 21.757,20.407L21.757,4.142C27.562,4.279 34.883,7.144 38.027,13.904C35.578,14.019 34.265,15.055 32.859,16.297C32.49,16.623 32.114,16.963 31.704,17.302C30.991,16.093 29.676,15.282 28.172,15.282C25.91,15.282 24.074,17.118 24.074,19.379C24.074,19.686 24.108,19.984 24.171,20.272ZM17.875,2.891C17.886,1.77 18.799,0.863 19.923,0.863L23.122,0.863C24.252,0.863 25.17,1.781 25.17,2.911C25.17,2.928 25.169,2.944 25.169,2.961C23.847,2.72 22.548,2.604 21.319,2.604C20.216,2.604 19.057,2.697 17.875,2.891Z"
-                                    style="fill: white" />
-                            </g>
-                        </g>
-                    </svg>
-                </button>
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="Count Zero by William Gibson at Wikipedia"
+                href="https://en.wikipedia.org/wiki/Count_Zero"
+                target="novels"
+                rel="noopener"
+                >Count Zero</a
+              >
             </li>
-            <li class="l1__item">
-                <button class="l1__btn js_activate-subnav" type="button" aria-controls="subnav_3" aria-expanded="false">
-                    <svg class="l1__symbol" width="100%" height="100%" viewBox="0 0 43 38" version="1.1"
-                        xmlns="http://www.w3.org/2000/svg" style="fill-rule: evenodd">
-                        <circle cx="50%" cy="50%" r="50%" class="glow-1" />
-                        <circle cx="50%" cy="50%" r="50%" class="glow-2" />
-                        <circle cx="50%" cy="50%" r="50%" class="glow-3" />
-                        <circle cx="50%" cy="50%" r="50%" class="glow-4" />
-                        <circle cx="50%" cy="50%" r="50%" fill="#093742" />
-
-                        <g class="symbol">
-                            <circle cx="50%" cy="50%" r="50%" fill="transparent" stroke="white" stroke-width="3" />
-                            <g transform="translate(5.7, 8) scale(.65, .65)">
-                                <path
-                                    d="M17.592,31.425C19.634,30.879 21.985,30.57 24.484,30.57C26.983,30.57 29.333,30.879 31.376,31.425C29.318,31.956 26.973,32.257 24.484,32.257C21.995,32.257 19.649,31.956 17.592,31.425ZM4.45,21.673C5.939,19.297 8.096,18.74 10.482,18.115C11.33,17.892 12.206,17.665 13.096,17.37C13.129,17.362 13.163,17.352 13.199,17.34C16.179,16.358 17.813,16.201 18.651,16.353C18.906,16.399 19.168,16.423 19.436,16.423C21.853,16.423 23.815,14.46 23.815,12.043C23.815,11.244 23.48,10.262 23.242,9.836C22.746,8.948 22.736,8.264 22.884,7.486C23.22,6.416 23.427,5.344 23.523,4.29L25.355,4.29C25.447,5.297 25.639,6.321 25.95,7.343C26.126,8.182 26.146,8.894 25.621,9.836C25.383,10.262 25.047,11.244 25.047,12.043C25.047,14.46 27.009,16.423 29.427,16.423C29.694,16.423 29.956,16.399 30.211,16.353C31.049,16.201 32.684,16.358 35.664,17.34C35.719,17.358 35.771,17.372 35.819,17.383C36.697,17.671 37.56,17.896 38.396,18.115C40.825,18.751 43.017,19.318 44.508,21.804L44.347,22.615C43.602,25.237 42.098,27.643 39.93,29.487C38.894,30.367 37.735,31.167 36.46,31.873C36.181,32.031 35.855,32.05 35.568,31.928C35.281,31.807 35.067,31.559 34.988,31.258C34.811,30.571 34.717,29.849 34.717,29.105C34.717,23.457 30.132,18.871 24.484,18.871C18.836,18.871 14.25,23.457 14.25,29.105C14.25,29.851 14.156,30.574 13.996,31.27C13.915,31.574 13.698,31.823 13.408,31.946C13.115,32.07 12.782,32.05 12.506,31.893C11.241,31.173 10.08,30.373 9.054,29.48C6.864,27.617 5.354,25.188 4.617,22.543L4.45,21.673ZM15.86,28.561C18.252,27.676 21.243,27.157 24.484,27.157C27.725,27.157 30.716,27.676 33.108,28.561C33.119,28.741 33.125,28.922 33.125,29.105C33.125,29.516 33.149,29.922 33.197,30.321C30.724,29.477 27.722,28.977 24.484,28.977C21.246,28.977 18.245,29.477 15.773,30.32C15.818,29.922 15.843,29.516 15.843,29.105C15.843,28.922 15.848,28.741 15.86,28.561ZM17.142,24.548C19.286,23.923 21.799,23.567 24.484,23.567C27.168,23.567 29.682,23.923 31.825,24.548C32.252,25.234 32.585,25.984 32.808,26.78C30.412,26.014 27.554,25.564 24.484,25.564C21.414,25.564 18.556,26.014 16.16,26.78C16.382,25.984 16.715,25.234 17.142,24.548ZM18.927,22.489C20.43,21.226 22.369,20.464 24.484,20.464C26.599,20.464 28.537,21.226 30.04,22.489C28.318,22.157 26.444,21.974 24.484,21.974C22.523,21.974 20.649,22.157 18.927,22.489ZM27.112,0.258L27.186,0.265C34.86,1.273 41.427,6.52 44.024,13.971C44.078,14.124 44.131,14.28 44.196,14.431C44.748,16.13 44.96,17.881 44.858,19.598C43.222,17.796 41.124,17.184 38.8,16.574C37.358,16.196 35.822,15.814 34.278,15.047C33.381,14.378 33.52,13.663 33.639,13.248C33.748,12.865 33.807,12.461 33.807,12.043C33.807,10.263 32.75,8.726 31.216,8.055C28.7,6.954 27.539,7.457 26.953,4.292C26.809,2.891 26.882,1.525 27.112,0.258ZM21.768,0.269C21.949,1.269 22.032,2.33 21.987,3.422L21.943,4.1C21.369,7.478 20.212,6.932 17.646,8.055C16.112,8.726 15.056,10.263 15.056,12.043C15.056,12.461 15.114,12.865 15.224,13.248C15.344,13.668 15.484,14.395 14.553,15.07C13.024,15.822 11.505,16.2 10.078,16.574C7.801,17.171 5.74,17.771 4.119,19.49C4.032,17.799 4.251,16.076 4.797,14.404C4.845,14.259 4.893,14.114 4.943,13.97C7.53,6.548 14.059,1.312 21.698,0.276L21.768,0.269ZM42.324,7.423L43.63,7.423C44.124,7.423 44.692,7.734 44.899,8.117L47.808,13.526C48.014,13.909 47.78,14.22 47.286,14.22L45.799,14.22C45.767,14.114 45.734,14.009 45.699,13.903L45.669,13.826C45.614,13.702 45.573,13.575 45.529,13.448C44.761,11.246 43.672,9.223 42.324,7.423ZM6.644,7.423C5.296,9.222 4.206,11.245 3.439,13.448C3.385,13.602 3.334,13.755 3.284,13.909C3.25,14.013 3.217,14.116 3.186,14.22L1.415,14.22C0.921,14.22 0.687,13.909 0.893,13.526L3.802,8.117C4.009,7.734 4.577,7.423 5.071,7.423L6.644,7.423ZM21.399,11.645C21.348,11.281 21.011,11.027 20.648,11.078L18.115,11.432C17.751,11.483 17.497,11.82 17.548,12.183C17.599,12.547 17.935,12.801 18.299,12.75L20.832,12.396C21.196,12.345 21.449,12.008 21.399,11.645ZM27.464,11.645C27.515,11.281 27.851,11.027 28.215,11.078L30.748,11.432C31.111,11.483 31.365,11.82 31.314,12.183C31.264,12.547 30.927,12.801 30.563,12.75L28.03,12.396C27.667,12.345 27.413,12.008 27.464,11.645ZM23.356,0.119C23.73,0.099 24.106,0.089 24.483,0.089C24.831,0.089 25.177,0.097 25.522,0.115C25.38,0.943 25.298,1.809 25.29,2.697L23.588,2.697C23.58,1.811 23.498,0.947 23.356,0.119Z"
-                                    style="fill: white" />
-                            </g>
-                        </g>
-                    </svg>
-                </button>
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="Mona Lisa Overdrive by William Gibson at Wikipedia"
+                href="https://en.wikipedia.org/wiki/Mona_Lisa_Overdrive"
+                target="novels"
+                rel="noopener"
+                >Mona Lisa Overdrive</a
+              >
             </li>
-        </ul>
-        <svg class="navi__l2" id="subnav-wrapper">
-            <g id="subNavContainer">
-                <rect width="100%" height="100%" fill="black" fill-opacity="0" />
-            </g>
-            <foreignObject width="100%" height="100%" id="subnav_1" class="navi__expanded-wrapper">
-                <ul class="l2" xmlns="http://www.w3.org/1999/xhtml">
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="Neuromancer by William Gibson at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/Neuromancer" target="novels"
-                            rel="noopener">Neuromancer</a>
-                    </li>
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="Count Zero by William Gibson at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/Count_Zero" target="novels" rel="noopener">Count
-                            Zero</a>
-                    </li>
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="Mona Lisa Overdrive by William Gibson at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/Mona_Lisa_Overdrive" target="novels" rel="noopener">Mona
-                            Lisa Overdrive</a>
-                    </li>
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="Idoru by William Gibson at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/Idoru" target="novels" rel="noopener">Idoru</a>
-                    </li>
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="Virtual Light by William Gibson at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/Virtual_Light" target="novels" rel="noopener">Virtual
-                            Light</a>
-                    </li>
-                </ul>
-            </foreignObject>
-            <foreignObject width="100%" height="100%" id="subnav_2" class="navi__expanded-wrapper">
-                <ul class="l2" id="subnav_2">
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="Snow Crash by Neal Stephenson at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/Snow_Crash" target="novels" rel="noopener">Snow
-                            Crash</a>
-                    </li>
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="Interface by Neal Stephenson at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/Interface_(novel)" target="novels"
-                            rel="noopener">Interface</a>
-                    </li>
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="The Diamond Age by Neal Stephenson at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/The_Diamond_Age" target="novels" rel="noopener">The
-                            Diamond Age</a>
-                    </li>
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="SCryptonomicon by Neal Stephenson at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/Cryptonomicon" target="novels"
-                            rel="noopener">Cryptonomicon</a>
-                    </li>
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label=">Anathem by Neal Stephenson at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/Anathem" target="novels" rel="noopener">Anathem</a>
-                    </li>
-                </ul>
-            </foreignObject>
-            <foreignObject width="100%" height="100%" id="subnav_3" class="navi__expanded-wrapper">
-                <ul class="l2" id="subnav_3">
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="Schismatrix by Bruce Sterling at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/Schismatrix" target="novels"
-                            rel="noopener">Schismatrix</a>
-                    </li>
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="The
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="Idoru by William Gibson at Wikipedia"
+                href="https://en.wikipedia.org/wiki/Idoru"
+                target="novels"
+                rel="noopener"
+                >Idoru</a
+              >
+            </li>
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="Virtual Light by William Gibson at Wikipedia"
+                href="https://en.wikipedia.org/wiki/Virtual_Light"
+                target="novels"
+                rel="noopener"
+                >Virtual Light</a
+              >
+            </li>
+          </ul>
+        </foreignObject>
+        <foreignObject width="100%" height="100%" id="subnav_2" class="navi__expanded-wrapper">
+          <ul class="l2" id="subnav_2">
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="Snow Crash by Neal Stephenson at Wikipedia"
+                href="https://en.wikipedia.org/wiki/Snow_Crash"
+                target="novels"
+                rel="noopener"
+                >Snow Crash</a
+              >
+            </li>
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="Interface by Neal Stephenson at Wikipedia"
+                href="https://en.wikipedia.org/wiki/Interface_(novel)"
+                target="novels"
+                rel="noopener"
+                >Interface</a
+              >
+            </li>
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="The Diamond Age by Neal Stephenson at Wikipedia"
+                href="https://en.wikipedia.org/wiki/The_Diamond_Age"
+                target="novels"
+                rel="noopener"
+                >The Diamond Age</a
+              >
+            </li>
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="SCryptonomicon by Neal Stephenson at Wikipedia"
+                href="https://en.wikipedia.org/wiki/Cryptonomicon"
+                target="novels"
+                rel="noopener"
+                >Cryptonomicon</a
+              >
+            </li>
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label=">Anathem by Neal Stephenson at Wikipedia"
+                href="https://en.wikipedia.org/wiki/Anathem"
+                target="novels"
+                rel="noopener"
+                >Anathem</a
+              >
+            </li>
+          </ul>
+        </foreignObject>
+        <foreignObject width="100%" height="100%" id="subnav_3" class="navi__expanded-wrapper">
+          <ul class="l2" id="subnav_3">
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="Schismatrix by Bruce Sterling at Wikipedia"
+                href="https://en.wikipedia.org/wiki/Schismatrix"
+                target="novels"
+                rel="noopener"
+                >Schismatrix</a
+              >
+            </li>
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="The
                             Difference by Bruce Sterling Engine at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/The_Difference_Engine" target="novels"
-                            rel="noopener">The Difference Engine</a>
-                    </li>
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="The Zenith Angle by Bruce Sterling at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/The_Zenith_Angle" target="novels" rel="noopener">The
-                            Zenith Angle</a>
-                    </li>
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="Holy Fire by Bruce Sterling at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/Holy_Fire_(novel)" target="novels" rel="noopener">Holy
-                            Fire</a>
-                    </li>
-                    <li class="l2__item">
-                        <a class="l2__link" aria-label="The
+                href="https://en.wikipedia.org/wiki/The_Difference_Engine"
+                target="novels"
+                rel="noopener"
+                >The Difference Engine</a
+              >
+            </li>
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="The Zenith Angle by Bruce Sterling at Wikipedia"
+                href="https://en.wikipedia.org/wiki/The_Zenith_Angle"
+                target="novels"
+                rel="noopener"
+                >The Zenith Angle</a
+              >
+            </li>
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="Holy Fire by Bruce Sterling at Wikipedia"
+                href="https://en.wikipedia.org/wiki/Holy_Fire_(novel)"
+                target="novels"
+                rel="noopener"
+                >Holy Fire</a
+              >
+            </li>
+            <li class="l2__item">
+              <a
+                class="l2__link"
+                aria-label="The
                             Caryatids by Bruce Sterling at Wikipedia"
-                            href="https://en.wikipedia.org/wiki/The_Caryatids" target="novels" rel="noopener">The
-                            Caryatids</a>
-                    </li>
-                </ul>
-            </foreignObject>
-        </svg>
+                href="https://en.wikipedia.org/wiki/The_Caryatids"
+                target="novels"
+                rel="noopener"
+                >The Caryatids</a
+              >
+            </li>
+          </ul>
+        </foreignObject>
+      </svg>
     </nav>
     <script type="module" src="./scripts/script.ts"></script>
-</body>
-
+  </body>
 </html>

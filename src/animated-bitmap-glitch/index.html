@@ -1,148 +1,378 @@
 <!doctype html>
 <html>
-
-<head>
+  <head>
     <meta charset="utf-8" />
     <title>Text Transition with a Glitch Effect</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link href="css/style.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Graduate&display=swap" rel="stylesheet" />
-</head>
+  </head>
 
-<body>
+  <body>
     <button id="button" class="glitch-button" aria-label="uplink">
-        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240"
-            preserveAspecRatio="xmidYMid slice" xml:space="preserve">
-            <defs>
-                <filter id="dm-filter--hover" color-interpolation-filters="sRGB" preserveAspectRatio="none">
-                    <feFlood x="0" y="0" width="120%" height="100%" flood-color="rgb(128, 0, 128)"
-                        result="FEIMG-NO-TRANSFORM" />
-                    <feFlood x="0" y="0" width="120%" height="6px" flood-color="rgb(256, 0, 128)" result="FEIMG-XMAX">
-                        <animate attributeName="height" values="6px; 1px; 6px" dur="4s" repeatCount="indefinite"
-                            begin="0" />
-                        <animate attributeName="y" values="80px; 160px; 120px; 160px; 90px; 140px; 80px" dur="10s"
-                            repeatCount="indefinite" begin="0" />
-                    </feFlood>
-                    <feFlood x="0" y="0" width="120%" height="6px" flood-color="rgb(0, 0, 128)" result="FEIMG-XMIN">
-                        <animate attributeName="height" values="6px; 12px; 4px" dur="6s" repeatCount="indefinite"
-                            begin="0" />
-                        <animate attributeName="y"
-                            values="80px; 100px; 160px; 110px; 80px; 140px; 90px; 100px; 80px; 150px; 80px" dur="20s"
-                            repeatCount="indefinite" begin="0" />
-                    </feFlood>
-                    <feMerge result="MERGE">
-                        <feMergeNode in="FEIMG-NO-TRANSFORM" />
-                        <feMergeNode in="FEIMG-XMAX" />
-                        <feMergeNode in="FEIMG-XMIN" />
-                    </feMerge>
-                    <feDropShadow in="SourceGraphic" dx="0" dy="0" stdDeviation="00" flood-color="lime"
-                        result="SHADOW_LIME">
-                        <animate calcMode="discrete" attributeName="dx"
-                            values="0; 0; 0; 0; 2; 0; 5; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; -3; 0; 0; -2; 0; 0; 0; 0; 0; 2; 0; 0; 4; 0; -3; 0; -4; 0; 0; 2; 0; 0; 5; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0"
-                            dur="7s" repeatCount="indefinite" begin="0" fill="freeze" />
-                        <animate calcMode="discrete" attributeName="dy"
-                            values="0; 0; -1; 0; 0; 0; 0; 0; 3; 0; 0; 0; 0; 0; 5; 0; 0; 0; 0; 0; 2; 0; 0; -4; -3; 0; 0; 0; 2; -1; 3; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0"
-                            dur="7.5s" repeatCount="indefinite" begin="0" fill="freeze" />
-                    </feDropShadow>
-                    <feDropShadow in="SourceGraphic" dx="0" dy="0" stdDeviation="00" flood-color="red"
-                        result="SHADOW_FUCHSIA">
-                        <animate calcMode="discrete" attributeName="dx"
-                            values="0; 0; 0; 0; 0; 0; .2; 0; 0; 0; -1; 0; 0; 0; 0; 0; 0; 4; 0; 0; 0; 0; 0; 0; 3; 0; 0; 0; 0; -3; 0; 0; 0; 2; 0; 1; 4; 0; 0; 0; 0; 0; 0; 5; 0; 0; -3; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0"
-                            dur="8s" repeatCount="indefinite" begin="0" fill="freeze" />
-                        <animate calcMode="discrete" attributeName="dy"
-                            values="0; 0; 2; 0; 0; 0; 0; 0; 0; 0; -2; 0; 0; 0; -4; 0; 0; 0; 0; -3; 0; 0; 0; 5; 3; 0; 0; 0; 0; 0; 0; 0; -2; 0; 0; 0; 4; 0; 0; 0; 0; 0; 0; 0; 0; 0; -1; 0; 0; 0; 0; 0; 0; 0; 0; 0"
-                            dur="7.7s" repeatCount="indefinite" begin="0" fill="freeze" />
-                    </feDropShadow>
-                    <feBlend in="SHADOW_LIME" in2="SHADOW_FUCHSIA" result="BLEND_SHADOW" mode="screen" />
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="900"
+        height="240"
+        viewBox="0 0 900 240"
+        preserveAspecRatio="xmidYMid slice"
+        xml:space="preserve"
+      >
+        <defs>
+          <filter
+            id="dm-filter--hover"
+            color-interpolation-filters="sRGB"
+            preserveAspectRatio="none"
+          >
+            <feFlood
+              x="0"
+              y="0"
+              width="120%"
+              height="100%"
+              flood-color="rgb(128, 0, 128)"
+              result="FEIMG-NO-TRANSFORM"
+            />
+            <feFlood
+              x="0"
+              y="0"
+              width="120%"
+              height="6px"
+              flood-color="rgb(256, 0, 128)"
+              result="FEIMG-XMAX"
+            >
+              <animate
+                attributeName="height"
+                values="6px; 1px; 6px"
+                dur="4s"
+                repeatCount="indefinite"
+                begin="0"
+              />
+              <animate
+                attributeName="y"
+                values="80px; 160px; 120px; 160px; 90px; 140px; 80px"
+                dur="10s"
+                repeatCount="indefinite"
+                begin="0"
+              />
+            </feFlood>
+            <feFlood
+              x="0"
+              y="0"
+              width="120%"
+              height="6px"
+              flood-color="rgb(0, 0, 128)"
+              result="FEIMG-XMIN"
+            >
+              <animate
+                attributeName="height"
+                values="6px; 12px; 4px"
+                dur="6s"
+                repeatCount="indefinite"
+                begin="0"
+              />
+              <animate
+                attributeName="y"
+                values="80px; 100px; 160px; 110px; 80px; 140px; 90px; 100px; 80px; 150px; 80px"
+                dur="20s"
+                repeatCount="indefinite"
+                begin="0"
+              />
+            </feFlood>
+            <feMerge result="MERGE">
+              <feMergeNode in="FEIMG-NO-TRANSFORM" />
+              <feMergeNode in="FEIMG-XMAX" />
+              <feMergeNode in="FEIMG-XMIN" />
+            </feMerge>
+            <feDropShadow
+              in="SourceGraphic"
+              dx="0"
+              dy="0"
+              stdDeviation="00"
+              flood-color="lime"
+              result="SHADOW_LIME"
+            >
+              <animate
+                calcMode="discrete"
+                attributeName="dx"
+                values="0; 0; 0; 0; 2; 0; 5; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; -3; 0; 0; -2; 0; 0; 0; 0; 0; 2; 0; 0; 4; 0; -3; 0; -4; 0; 0; 2; 0; 0; 5; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0"
+                dur="7s"
+                repeatCount="indefinite"
+                begin="0"
+                fill="freeze"
+              />
+              <animate
+                calcMode="discrete"
+                attributeName="dy"
+                values="0; 0; -1; 0; 0; 0; 0; 0; 3; 0; 0; 0; 0; 0; 5; 0; 0; 0; 0; 0; 2; 0; 0; -4; -3; 0; 0; 0; 2; -1; 3; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0"
+                dur="7.5s"
+                repeatCount="indefinite"
+                begin="0"
+                fill="freeze"
+              />
+            </feDropShadow>
+            <feDropShadow
+              in="SourceGraphic"
+              dx="0"
+              dy="0"
+              stdDeviation="00"
+              flood-color="red"
+              result="SHADOW_FUCHSIA"
+            >
+              <animate
+                calcMode="discrete"
+                attributeName="dx"
+                values="0; 0; 0; 0; 0; 0; .2; 0; 0; 0; -1; 0; 0; 0; 0; 0; 0; 4; 0; 0; 0; 0; 0; 0; 3; 0; 0; 0; 0; -3; 0; 0; 0; 2; 0; 1; 4; 0; 0; 0; 0; 0; 0; 5; 0; 0; -3; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0"
+                dur="8s"
+                repeatCount="indefinite"
+                begin="0"
+                fill="freeze"
+              />
+              <animate
+                calcMode="discrete"
+                attributeName="dy"
+                values="0; 0; 2; 0; 0; 0; 0; 0; 0; 0; -2; 0; 0; 0; -4; 0; 0; 0; 0; -3; 0; 0; 0; 5; 3; 0; 0; 0; 0; 0; 0; 0; -2; 0; 0; 0; 4; 0; 0; 0; 0; 0; 0; 0; 0; 0; -1; 0; 0; 0; 0; 0; 0; 0; 0; 0"
+                dur="7.7s"
+                repeatCount="indefinite"
+                begin="0"
+                fill="freeze"
+              />
+            </feDropShadow>
+            <feBlend in="SHADOW_LIME" in2="SHADOW_FUCHSIA" result="BLEND_SHADOW" mode="screen" />
 
-                    <feDisplacementMap in="BLEND_SHADOW" in2="MERGE" scale="10" xChannelSelector="R"
-                        yChannelSelector="B">
-                        <animate attributeName="scale" values="-10; 5; 0; 10; 3; 8; -2; -8; 4; -5; 10; 6" dur="10s"
-                            repeatCount="indefinite" begin="0" />
-                    </feDisplacementMap>
-                </filter>
-            </defs>
-            <svg class="filter" xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"
-                preserveAspecRatio="none">
-                <defs>
-                    <filter id="dm-filter--active" color-interpolation-filters="sRGB" preserveAspectRatio="none">
-                        <feImage id="feimage-glitchmask-r" preserveAspectRatio="none" result="FEIMG-GLITCH-R"
-                            width="150%" height="100%" x="0" y="0">
-                            <animate class="glitch-anim" id="an" attributeName="width" values="100%; 200%; 100%"
-                                dur="0.3s" repeatCount="1" begin="click" />
-                            <animate class="glitch-anim" attributeName="height" values="100%; 200%; 100%" dur="0.2s"
-                                repeatCount="1" begin="click" fill="freeze" />
-                            <animate class="glitch-anim" attributeName="y" values="0; 50; 0" dur="0.25s" repeatCount="1"
-                                begin="click" />
-                        </feImage>
+            <feDisplacementMap
+              in="BLEND_SHADOW"
+              in2="MERGE"
+              scale="10"
+              xChannelSelector="R"
+              yChannelSelector="B"
+            >
+              <animate
+                attributeName="scale"
+                values="-10; 5; 0; 10; 3; 8; -2; -8; 4; -5; 10; 6"
+                dur="10s"
+                repeatCount="indefinite"
+                begin="0"
+              />
+            </feDisplacementMap>
+          </filter>
+        </defs>
+        <svg
+          class="filter"
+          xmlns="http://www.w3.org/2000/svg"
+          width="600"
+          height="400"
+          viewBox="0 0 600 400"
+          preserveAspecRatio="none"
+        >
+          <defs>
+            <filter
+              id="dm-filter--active"
+              color-interpolation-filters="sRGB"
+              preserveAspectRatio="none"
+            >
+              <feImage
+                id="feimage-glitchmask-r"
+                preserveAspectRatio="none"
+                result="FEIMG-GLITCH-R"
+                width="150%"
+                height="100%"
+                x="0"
+                y="0"
+              >
+                <animate
+                  class="glitch-anim"
+                  id="an"
+                  attributeName="width"
+                  values="100%; 200%; 100%"
+                  dur="0.3s"
+                  repeatCount="1"
+                  begin="click"
+                />
+                <animate
+                  class="glitch-anim"
+                  attributeName="height"
+                  values="100%; 200%; 100%"
+                  dur="0.2s"
+                  repeatCount="1"
+                  begin="click"
+                  fill="freeze"
+                />
+                <animate
+                  class="glitch-anim"
+                  attributeName="y"
+                  values="0; 50; 0"
+                  dur="0.25s"
+                  repeatCount="1"
+                  begin="click"
+                />
+              </feImage>
 
-                        <feImage id="feimage-glitchmask-b" preserveAspectRatio="none" result="FEIMG-GLITCH-B"
-                            width="150%" height="100%" x="0" y="0">
-                            <animate class="glitch-anim" attributeName="width" values="300%; 100%; 300%" dur="0.25s"
-                                repeatCount="1" begin="click" fill="freeze" />
-                            <animate class="glitch-anim" attributeName="height" values="80%; 100%; 80%" dur="0.3s"
-                                repeatCount="1" begin="click" fill="freeze" />
-                            <animate class="glitch-anim" attributeName="y" values="0; 10; 0" dur="0.2s" repeatCount="1"
-                                begin="click" />
-                        </feImage>
+              <feImage
+                id="feimage-glitchmask-b"
+                preserveAspectRatio="none"
+                result="FEIMG-GLITCH-B"
+                width="150%"
+                height="100%"
+                x="0"
+                y="0"
+              >
+                <animate
+                  class="glitch-anim"
+                  attributeName="width"
+                  values="300%; 100%; 300%"
+                  dur="0.25s"
+                  repeatCount="1"
+                  begin="click"
+                  fill="freeze"
+                />
+                <animate
+                  class="glitch-anim"
+                  attributeName="height"
+                  values="80%; 100%; 80%"
+                  dur="0.3s"
+                  repeatCount="1"
+                  begin="click"
+                  fill="freeze"
+                />
+                <animate
+                  class="glitch-anim"
+                  attributeName="y"
+                  values="0; 10; 0"
+                  dur="0.2s"
+                  repeatCount="1"
+                  begin="click"
+                />
+              </feImage>
 
-                        <feBlend in="FEIMG-GLITCH-R" in2="FEIMG-GLITCH-B" result="BLEND_DMMAP" mode="screen" />
+              <feBlend
+                in="FEIMG-GLITCH-R"
+                in2="FEIMG-GLITCH-B"
+                result="BLEND_DMMAP"
+                mode="screen"
+              />
 
-                        <feDropShadow in="SourceGraphic" dx="0" dy="0" stdDeviation="00" flood-color="lime"
-                            result="SHADOW_LIME">
-                            <animate class="glitch-anim" calcMode="discrete" attributeName="dx"
-                                values="6; 11; 5; 0; 4; 0; -3; -7; 12; -2; -8; 0; 0; 17; 0; 6; 14; 6; -13; 0; -7; 0; 0; 8; 11; 4; 15; -7"
-                                dur="0.3s" repeatCount="1" begin="click" />
-                            <animate class="glitch-anim" calcMode="discrete" attributeName="dy"
-                                values="5; 0; -4; -9; 0; 11; 8; 0; 10; -8; 15; -12; 12; -6; 0; -8; -4; 6; 9; 16; 0; 4; -4; 5; 0; -10; 0"
-                                dur="0.4s" repeatCount="1" begin="click" />
-                        </feDropShadow>
+              <feDropShadow
+                in="SourceGraphic"
+                dx="0"
+                dy="0"
+                stdDeviation="00"
+                flood-color="lime"
+                result="SHADOW_LIME"
+              >
+                <animate
+                  class="glitch-anim"
+                  calcMode="discrete"
+                  attributeName="dx"
+                  values="6; 11; 5; 0; 4; 0; -3; -7; 12; -2; -8; 0; 0; 17; 0; 6; 14; 6; -13; 0; -7; 0; 0; 8; 11; 4; 15; -7"
+                  dur="0.3s"
+                  repeatCount="1"
+                  begin="click"
+                />
+                <animate
+                  class="glitch-anim"
+                  calcMode="discrete"
+                  attributeName="dy"
+                  values="5; 0; -4; -9; 0; 11; 8; 0; 10; -8; 15; -12; 12; -6; 0; -8; -4; 6; 9; 16; 0; 4; -4; 5; 0; -10; 0"
+                  dur="0.4s"
+                  repeatCount="1"
+                  begin="click"
+                />
+              </feDropShadow>
 
-                        <feDropShadow in="SourceGraphic" dx="0" dy="0" stdDeviation="00" flood-color="red"
-                            result="SHADOW_RED">
-                            <animate class="glitch-anim" calcMode="discrete" attributeName="dx"
-                                values="0; 10; 14; -13; 0; -9; -13; 0; 16; 12; 10; -10; 8;  5; -6; 13; 0; 9; 11; 0; 14; 0; 0; -8; 3"
-                                dur="0.3s" repeatCount="1" begin="click" />
-                            <animate class="glitch-anim" calcMode="discrete" attributeName="dy"
-                                values="0; 7; 10; 3; -13; -8; -6; -8; 0; -12; 0; 0; 0; 14; 9; 0; 15; 17; 0; -6; 0; -9; 8; 14; -6; 0"
-                                dur="0.3s" repeatCount="1" begin="click" />
-                        </feDropShadow>
+              <feDropShadow
+                in="SourceGraphic"
+                dx="0"
+                dy="0"
+                stdDeviation="00"
+                flood-color="red"
+                result="SHADOW_RED"
+              >
+                <animate
+                  class="glitch-anim"
+                  calcMode="discrete"
+                  attributeName="dx"
+                  values="0; 10; 14; -13; 0; -9; -13; 0; 16; 12; 10; -10; 8;  5; -6; 13; 0; 9; 11; 0; 14; 0; 0; -8; 3"
+                  dur="0.3s"
+                  repeatCount="1"
+                  begin="click"
+                />
+                <animate
+                  class="glitch-anim"
+                  calcMode="discrete"
+                  attributeName="dy"
+                  values="0; 7; 10; 3; -13; -8; -6; -8; 0; -12; 0; 0; 0; 14; 9; 0; 15; 17; 0; -6; 0; -9; 8; 14; -6; 0"
+                  dur="0.3s"
+                  repeatCount="1"
+                  begin="click"
+                />
+              </feDropShadow>
 
-                        <feBlend in="SHADOW_LIME" in2="SHADOW_RED" result="BLEND_SHADOW" mode="screen" />
+              <feBlend in="SHADOW_LIME" in2="SHADOW_RED" result="BLEND_SHADOW" mode="screen" />
 
-                        <feDisplacementMap in="BLEND_SHADOW" in2="BLEND_DMMAP" scale="0" xChannelSelector="R"
-                            yChannelSelector="B">
-                            <animate class="glitch-anim" attributeName="scale" values="0; 300; 0" dur="0.3s"
-                                repeatCount="1" begin="click" />
-                        </feDisplacementMap>
-                    </filter>
-                </defs>
-            </svg>
-            <g id="filtered">
-                <rect width="100%" height="100%" fill="transparent" />
-                <text class="glitch-button__text" y="50%" x="50%" text-anchor="middle">
+              <feDisplacementMap
+                in="BLEND_SHADOW"
+                in2="BLEND_DMMAP"
+                scale="0"
+                xChannelSelector="R"
+                yChannelSelector="B"
+              >
+                <animate
+                  class="glitch-anim"
+                  attributeName="scale"
+                  values="0; 300; 0"
+                  dur="0.3s"
+                  repeatCount="1"
+                  begin="click"
+                />
+              </feDisplacementMap>
+            </filter>
+          </defs>
+        </svg>
+        <g id="filtered">
+          <rect width="100%" height="100%" fill="transparent" />
+          <text class="glitch-button__text" y="50%" x="50%" text-anchor="middle">
                     <tspan dx="1" dy="31">[ T&#x200A;ickl&#160;&#160;&#160;&#160;&#160;&#160;&#160;Beam ]</tspan>
                 </text>
-                <text class="glitch-button__text" y="50%" x="50%" text-anchor="middle">
+          <text class="glitch-button__text" y="50%" x="50%" text-anchor="middle">
                     <tspan dx="33" dy="31">[ By&#x200A;te&#160;&#160;&#160;&#160;&#160;&#160;&#160;Cranc ]</tspan>
                 </text>
-                <circle cx="50%" cy="50%" r="50px" fill="white" style="display: none" />
-                <image class="glitch-button__img" href="./img/bot-2.svg" x="50%" y="50%" height="140" width="140"
-                    transform="translate(-70, -70)" />
-                <image class="glitch-button__img" href="./img/bot-1.svg" x="50%" y="50%" height="140" width="140"
-                    transform="translate(-70, -70)" />
-                <g transform="translate(-90, -90)">
-                    <svg x="50%" y="50%" width="180" height="180" viewBox="-90 -90 180 180" style="overflow: visible">
-                        <path class="spin1" id="arc1" d="" />
-                        <path class="spin2" id="arc2" d="" />
-                        <path class="spin3" id="arc3" d="" />
-                    </svg>
-                </g>
-            </g>
-        </svg>
+          <circle cx="50%" cy="50%" r="50px" fill="white" style="display: none" />
+          <image
+            class="glitch-button__img"
+            href="./img/bot-2.svg"
+            x="50%"
+            y="50%"
+            height="140"
+            width="140"
+            transform="translate(-70, -70)"
+          />
+          <image
+            class="glitch-button__img"
+            href="./img/bot-1.svg"
+            x="50%"
+            y="50%"
+            height="140"
+            width="140"
+            transform="translate(-70, -70)"
+          />
+          <g transform="translate(-90, -90)">
+            <svg
+              x="50%"
+              y="50%"
+              width="180"
+              height="180"
+              viewBox="-90 -90 180 180"
+              style="overflow: visible"
+            >
+              <path class="spin1" id="arc1" d="" />
+              <path class="spin2" id="arc2" d="" />
+              <path class="spin3" id="arc3" d="" />
+            </svg>
+          </g>
+        </g>
+      </svg>
     </button>
 
     <script type="module" src="./scripts/script.ts"></script>
-</body>
-
+  </body>
 </html>

@@ -1,111 +1,178 @@
 <!doctype html>
 <html>
-
-<head>
+  <head>
     <meta charset="utf-8" />
     <title>Absolute Map from Cubic-Bezier Curve</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link href="css/style.css" rel="stylesheet" />
-</head>
+  </head>
 
-<body>
+  <body>
     <p class="info">
-        Drag the handles to change the displacment map on the left. See it how it will affect the
-        distortion of the image on the right.
+      Drag the handles to change the displacment map on the left. See it how it will affect the
+      distortion of the image on the right.
     </p>
     <div class="wrapper" id="fe-filter-demo-wrapper">
-        <section class="wrapper__svg-container">
-            <svg id="feimage-input" class="wrapper__displacement-svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                width="100%" height="100%" preserveAspectRatio="none" version="1.1" viewBox="0 0 256 256">
-                <defs>
-                    <style type="text/css">
-                        .red-blur {
-                            fill: transparent;
-                            stroke: #ff0000;
-                            stroke-width: 256px;
-                        }
+      <section class="wrapper__svg-container">
+        <svg
+          id="feimage-input"
+          class="wrapper__displacement-svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          width="100%"
+          height="100%"
+          preserveAspectRatio="none"
+          version="1.1"
+          viewBox="0 0 256 256"
+        >
+          <defs>
+            <style type="text/css">
+              .red-blur {
+                fill: transparent;
+                stroke: #ff0000;
+                stroke-width: 256px;
+              }
 
-                        .blue-blur {
-                            fill: transparent;
-                            stroke: #0000ff;
-                            stroke-width: 256px;
-                            mix-blend-mode: screen;
-                        }
-                    </style>
+              .blue-blur {
+                fill: transparent;
+                stroke: #0000ff;
+                stroke-width: 256px;
+                mix-blend-mode: screen;
+              }
+            </style>
 
-                    <filter id="feimginput__blur" width="512" height="512" x="-128" y="-128"
-                        color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse">
-                        <feGaussianBlur in="SourceGraphic" stdDeviation="64" />
+            <filter
+              id="feimginput__blur"
+              width="512"
+              height="512"
+              x="-128"
+              y="-128"
+              color-interpolation-filters="sRGB"
+              filterUnits="userSpaceOnUse"
+              primitiveUnits="userSpaceOnUse"
+            >
+              <feGaussianBlur in="SourceGraphic" stdDeviation="64" />
 
-                        <feComponentTransfer>
-                            <feFuncA type="table" tableValues="0 .195 .31 .37 .43 .5 .58 .65 .72 .83 1.0" />
-                        </feComponentTransfer>
-                    </filter>
+              <feComponentTransfer>
+                <feFuncA type="table" tableValues="0 .195 .31 .37 .43 .5 .58 .65 .72 .83 1.0" />
+              </feComponentTransfer>
+            </filter>
 
-                    <mask id="clip">
-                        <rect width="256" height="256" x="0" y="0" fill="#fff"></rect>
-                    </mask>
-                </defs>
-                <g class="feimage-input__absolutemap" mask="url(#clip)">
-                    <rect width="256" height="256" x="0" y="0" fill="#000"></rect>
-                    <g filter="url(#feimginput__blur)">
-                        <path d="" class="red-blur red-path"></path>
-                        <path d="" class="blue-blur blue-path"></path>
-                    </g>
-                </g>
-            </svg>
-            <svg id="demo-curves" class="wrapper__demo-curves-svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                width="100%" height="100%" preserveAspectRatio="none" version="1.1" viewBox="0 0 256 256">
-                <defs>
-                    <style type="text/css">
-                        .red-curve {
-                            fill: transparent;
-                            stroke: #ffaaaa;
-                            stroke-width: 1px;
-                        }
-
-                        .blue-curve {
-                            fill: transparent;
-                            stroke: #96d2ff;
-                            stroke-width: 1px;
-                        }
-                    </style>
-                </defs>
-                <g>
-                    <path id="red-demo-curve" d="" class="red-curve red-path"></path>
-                    <path id="blue-demo-curve" d="" class="blue-curve blue-path"></path>
-                </g>
-            </svg>
-        </section>
-
-        <svg id="filteredSVG" class="wrapper__filtered" width="256" height="256" xmlns="http://www.w3.org/2000/svg"
-            xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="none" version="1.1" viewBox="0 0 256 256">
-            <defs>
-                <filter id="filter" width="256" height="256" x="0" y="0" color-interpolation-filters="sRGB"
-                    filterUnits="userSpaceOnUse">
-                    <feImage id="feimg" width="100%" height="100%" x="0" y="0" result="FEIMG"
-                        xlink:href="#feimage-input" />
-                    <feDisplacementMap id="fedisplacementmap" in="SourceGraphic" in2="FEIMG" scale="100"
-                        xChannelSelector="R" yChannelSelector="B" />
-                </filter>
-            </defs>
-            <image href="img/azrael.jpg" image-rendering="high-quality" id="filteredSVG__img" x="0" y="0" height="256px"
-                width="256px" filter="url(#filter)" />
+            <mask id="clip">
+              <rect width="256" height="256" x="0" y="0" fill="#fff"></rect>
+            </mask>
+          </defs>
+          <g class="feimage-input__absolutemap" mask="url(#clip)">
+            <rect width="256" height="256" x="0" y="0" fill="#000"></rect>
+            <g filter="url(#feimginput__blur)">
+              <path d="" class="red-blur red-path"></path>
+              <path d="" class="blue-blur blue-path"></path>
+            </g>
+          </g>
         </svg>
+        <svg
+          id="demo-curves"
+          class="wrapper__demo-curves-svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          width="100%"
+          height="100%"
+          preserveAspectRatio="none"
+          version="1.1"
+          viewBox="0 0 256 256"
+        >
+          <defs>
+            <style type="text/css">
+              .red-curve {
+                fill: transparent;
+                stroke: #ffaaaa;
+                stroke-width: 1px;
+              }
 
-        <section class="wrapper__thumbs">
-            <img class="wrapper__thumb" src="img/azrael.jpg" />
-            <img class="wrapper__thumb" src="../img/monalisa.jpg" />
-            <img class="wrapper__thumb" src="img/gradient.svg" />
-            <img class="wrapper__thumb" src="img/brucelee.svg" />
-            <img class="wrapper__thumb" src="img/disney.jpg" />
-            <img class="wrapper__thumb" src="img/orange.jpg" />
-            <img class="wrapper__thumb" src="../img/pattern-a.svg" />
-        </section>
-        <input class="wrapper__scale-range" id="scale" type="range" min="-256" max="256" steps="4" value="70"
-            size="50" />
+              .blue-curve {
+                fill: transparent;
+                stroke: #96d2ff;
+                stroke-width: 1px;
+              }
+            </style>
+          </defs>
+          <g>
+            <path id="red-demo-curve" d="" class="red-curve red-path"></path>
+            <path id="blue-demo-curve" d="" class="blue-curve blue-path"></path>
+          </g>
+        </svg>
+      </section>
+
+      <svg
+        id="filteredSVG"
+        class="wrapper__filtered"
+        width="256"
+        height="256"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+        preserveAspectRatio="none"
+        version="1.1"
+        viewBox="0 0 256 256"
+      >
+        <defs>
+          <filter
+            id="filter"
+            width="256"
+            height="256"
+            x="0"
+            y="0"
+            color-interpolation-filters="sRGB"
+            filterUnits="userSpaceOnUse"
+          >
+            <feImage
+              id="feimg"
+              width="100%"
+              height="100%"
+              x="0"
+              y="0"
+              result="FEIMG"
+              xlink:href="#feimage-input"
+            />
+            <feDisplacementMap
+              id="fedisplacementmap"
+              in="SourceGraphic"
+              in2="FEIMG"
+              scale="100"
+              xChannelSelector="R"
+              yChannelSelector="B"
+            />
+          </filter>
+        </defs>
+        <image
+          href="img/azrael.jpg"
+          image-rendering="high-quality"
+          id="filteredSVG__img"
+          x="0"
+          y="0"
+          height="256px"
+          width="256px"
+          filter="url(#filter)"
+        />
+      </svg>
+
+      <section class="wrapper__thumbs">
+        <img class="wrapper__thumb" src="img/azrael.jpg" />
+        <img class="wrapper__thumb" src="../img/monalisa.jpg" />
+        <img class="wrapper__thumb" src="img/gradient.svg" />
+        <img class="wrapper__thumb" src="img/brucelee.svg" />
+        <img class="wrapper__thumb" src="img/disney.jpg" />
+        <img class="wrapper__thumb" src="img/orange.jpg" />
+        <img class="wrapper__thumb" src="../img/pattern-a.svg" />
+      </section>
+      <input
+        class="wrapper__scale-range"
+        id="scale"
+        type="range"
+        min="-256"
+        max="256"
+        steps="4"
+        value="70"
+        size="50"
+      />
     </div>
     <script type="module" src="./scripts/script.ts"></script>
-</body>
-
+  </body>
 </html>

@@ -1,114 +1,305 @@
 <!doctype html>
 <html>
-
-<head>
+  <head>
     <meta charset="utf-8" />
     <title>Play Button</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap"
+      rel="stylesheet"
+    />
     <link href="css/style.css" rel="stylesheet" />
-</head>
+  </head>
 
-<body>
+  <body>
     <button class="playbut" id="playbut">
-        <svg class="playbut__inner" width="100%" height="100%" preserveAspectRatio="xMinYMax">
-            <defs>
-                <filter id="filter" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"
-                    preserveAspectRatio="none">
-                    <feFlood width="100%" height="100%" flood-color="rgb(128, 0, 128)" result="BASE-COLOR" />
-                    <feFlood width="5%" x="0" height="100%" flood-color="rgb(128, 0, 128)" result="Y-TRANS_00" />
-                    <feFlood width="5%" x="5%" height="100%" flood-color="rgb(128, 0, 90)" result="Y-TRANS_01" />
-                    <feFlood width="5%" x="10%" height="100%" flood-color="rgb(128, 0, 160)" result="Y-TRANS_02" />
-                    <feFlood width="5%" x="15%" height="100%" flood-color="rgb(128, 0, 90)" result="Y-TRANS_03" />
-                    <feFlood width="5%" x="20%" height="100%" flood-color="rgb(128, 0, 150)" result="Y-TRANS_04" />
-                    <feFlood width="5%" x="25%" height="100%" flood-color="rgb(128, 0, 240)" result="Y-TRANS_05" />
-                    <feFlood width="5%" x="30%" height="100%" flood-color="rgb(128, 0, 10)" result="Y-TRANS_06" />
-                    <feFlood width="5%" x="35%" height="100%" flood-color="rgb(128, 0, 180)" result="Y-TRANS_07" />
-                    <feFlood width="5%" x="40%" height="100%" flood-color="rgb(128, 0, 40)" result="Y-TRANS_08" />
-                    <feFlood width="5%" x="45%" height="100%" flood-color="rgb(128, 0, 10)" result="Y-TRANS_09" />
-                    <feFlood width="5%" x="50%" height="100%" flood-color="rgb(128, 0, 255)" result="Y-TRANS_10" />
-                    <feFlood width="5%" x="55%" height="100%" flood-color="rgb(128, 0, 0)" result="Y-TRANS_11" />
-                    <feFlood width="5%" x="60%" height="100%" flood-color="rgb(128, 0, 190)" result="Y-TRANS_12" />
-                    <feFlood width="5%" x="65%" height="100%" flood-color="rgb(128, 0, 70)" result="Y-TRANS_13" />
-                    <feFlood width="5%" x="70%" height="100%" flood-color="rgb(128, 0, 20)" result="Y-TRANS_14" />
-                    <feFlood width="5%" x="75%" height="100%" flood-color="rgb(128, 0, 0)" result="Y-TRANS_15" />
-                    <feFlood width="5%" x="80%" height="100%" flood-color="rgb(128, 0, 160)" result="Y-TRANS_16" />
-                    <feFlood width="5%" x="85%" height="100%" flood-color="rgb(128, 0, 100)" result="Y-TRANS_17" />
-                    <feFlood width="5%" x="90%" height="100%" flood-color="rgb(128, 0, 170)" result="Y-TRANS_18" />
-                    <feFlood width="5%" x="95%" height="100%" flood-color="rgb(128, 0, 128)" result="Y-TRANS_19" />
-                    <feMerge result="MERGE">
-                        <feMergeNode in="BASE-COLOR" />
-                        <feMergeNode in="Y-TRANS_00" />
-                        <feMergeNode in="Y-TRANS_01" />
-                        <feMergeNode in="Y-TRANS_02" />
-                        <feMergeNode in="Y-TRANS_03" />
-                        <feMergeNode in="Y-TRANS_04" />
-                        <feMergeNode in="Y-TRANS_05" />
-                        <feMergeNode in="Y-TRANS_06" />
-                        <feMergeNode in="Y-TRANS_07" />
-                        <feMergeNode in="Y-TRANS_08" />
-                        <feMergeNode in="Y-TRANS_09" />
-                        <feMergeNode in="Y-TRANS_10" />
-                        <feMergeNode in="Y-TRANS_11" />
-                        <feMergeNode in="Y-TRANS_12" />
-                        <feMergeNode in="Y-TRANS_13" />
-                        <feMergeNode in="Y-TRANS_14" />
-                        <feMergeNode in="Y-TRANS_15" />
-                        <feMergeNode in="Y-TRANS_16" />
-                        <feMergeNode in="Y-TRANS_17" />
-                        <feMergeNode in="Y-TRANS_18" />
-                        <feMergeNode in="Y-TRANS_19" />
-                    </feMerge>
-                    <feGaussianBlur in="MERGE" stdDeviation="10" result="BLUR" />
-                    <feDisplacementMap in="SourceGraphic" in2="BLUR" scale="0" xChannelSelector="R"
-                        yChannelSelector="B">
-                        <animate id="displaceAnimIn" attributeName="scale" values="0; -230" dur="0.2s" repeatCount="1"
-                            begin="click" />
-                        <animate id="displaceAnimRepeat" attributeName="scale" values="-230; 230; 160; -230; -160"
-                            dur="0.65s" repeatCount="indefinite" begin="displaceAnimIn.end" keySplines="
+      <svg class="playbut__inner" width="100%" height="100%" preserveAspectRatio="xMinYMax">
+        <defs>
+          <filter
+            id="filter"
+            x="0"
+            y="0"
+            width="1"
+            height="1"
+            color-interpolation-filters="sRGB"
+            preserveAspectRatio="none"
+          >
+            <feFlood
+              width="100%"
+              height="100%"
+              flood-color="rgb(128, 0, 128)"
+              result="BASE-COLOR"
+            />
+            <feFlood
+              width="5%"
+              x="0"
+              height="100%"
+              flood-color="rgb(128, 0, 128)"
+              result="Y-TRANS_00"
+            />
+            <feFlood
+              width="5%"
+              x="5%"
+              height="100%"
+              flood-color="rgb(128, 0, 90)"
+              result="Y-TRANS_01"
+            />
+            <feFlood
+              width="5%"
+              x="10%"
+              height="100%"
+              flood-color="rgb(128, 0, 160)"
+              result="Y-TRANS_02"
+            />
+            <feFlood
+              width="5%"
+              x="15%"
+              height="100%"
+              flood-color="rgb(128, 0, 90)"
+              result="Y-TRANS_03"
+            />
+            <feFlood
+              width="5%"
+              x="20%"
+              height="100%"
+              flood-color="rgb(128, 0, 150)"
+              result="Y-TRANS_04"
+            />
+            <feFlood
+              width="5%"
+              x="25%"
+              height="100%"
+              flood-color="rgb(128, 0, 240)"
+              result="Y-TRANS_05"
+            />
+            <feFlood
+              width="5%"
+              x="30%"
+              height="100%"
+              flood-color="rgb(128, 0, 10)"
+              result="Y-TRANS_06"
+            />
+            <feFlood
+              width="5%"
+              x="35%"
+              height="100%"
+              flood-color="rgb(128, 0, 180)"
+              result="Y-TRANS_07"
+            />
+            <feFlood
+              width="5%"
+              x="40%"
+              height="100%"
+              flood-color="rgb(128, 0, 40)"
+              result="Y-TRANS_08"
+            />
+            <feFlood
+              width="5%"
+              x="45%"
+              height="100%"
+              flood-color="rgb(128, 0, 10)"
+              result="Y-TRANS_09"
+            />
+            <feFlood
+              width="5%"
+              x="50%"
+              height="100%"
+              flood-color="rgb(128, 0, 255)"
+              result="Y-TRANS_10"
+            />
+            <feFlood
+              width="5%"
+              x="55%"
+              height="100%"
+              flood-color="rgb(128, 0, 0)"
+              result="Y-TRANS_11"
+            />
+            <feFlood
+              width="5%"
+              x="60%"
+              height="100%"
+              flood-color="rgb(128, 0, 190)"
+              result="Y-TRANS_12"
+            />
+            <feFlood
+              width="5%"
+              x="65%"
+              height="100%"
+              flood-color="rgb(128, 0, 70)"
+              result="Y-TRANS_13"
+            />
+            <feFlood
+              width="5%"
+              x="70%"
+              height="100%"
+              flood-color="rgb(128, 0, 20)"
+              result="Y-TRANS_14"
+            />
+            <feFlood
+              width="5%"
+              x="75%"
+              height="100%"
+              flood-color="rgb(128, 0, 0)"
+              result="Y-TRANS_15"
+            />
+            <feFlood
+              width="5%"
+              x="80%"
+              height="100%"
+              flood-color="rgb(128, 0, 160)"
+              result="Y-TRANS_16"
+            />
+            <feFlood
+              width="5%"
+              x="85%"
+              height="100%"
+              flood-color="rgb(128, 0, 100)"
+              result="Y-TRANS_17"
+            />
+            <feFlood
+              width="5%"
+              x="90%"
+              height="100%"
+              flood-color="rgb(128, 0, 170)"
+              result="Y-TRANS_18"
+            />
+            <feFlood
+              width="5%"
+              x="95%"
+              height="100%"
+              flood-color="rgb(128, 0, 128)"
+              result="Y-TRANS_19"
+            />
+            <feMerge result="MERGE">
+              <feMergeNode in="BASE-COLOR" />
+              <feMergeNode in="Y-TRANS_00" />
+              <feMergeNode in="Y-TRANS_01" />
+              <feMergeNode in="Y-TRANS_02" />
+              <feMergeNode in="Y-TRANS_03" />
+              <feMergeNode in="Y-TRANS_04" />
+              <feMergeNode in="Y-TRANS_05" />
+              <feMergeNode in="Y-TRANS_06" />
+              <feMergeNode in="Y-TRANS_07" />
+              <feMergeNode in="Y-TRANS_08" />
+              <feMergeNode in="Y-TRANS_09" />
+              <feMergeNode in="Y-TRANS_10" />
+              <feMergeNode in="Y-TRANS_11" />
+              <feMergeNode in="Y-TRANS_12" />
+              <feMergeNode in="Y-TRANS_13" />
+              <feMergeNode in="Y-TRANS_14" />
+              <feMergeNode in="Y-TRANS_15" />
+              <feMergeNode in="Y-TRANS_16" />
+              <feMergeNode in="Y-TRANS_17" />
+              <feMergeNode in="Y-TRANS_18" />
+              <feMergeNode in="Y-TRANS_19" />
+            </feMerge>
+            <feGaussianBlur in="MERGE" stdDeviation="10" result="BLUR" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="BLUR"
+              scale="0"
+              xChannelSelector="R"
+              yChannelSelector="B"
+            >
+              <animate
+                id="displaceAnimIn"
+                attributeName="scale"
+                values="0; -230"
+                dur="0.2s"
+                repeatCount="1"
+                begin="click"
+              />
+              <animate
+                id="displaceAnimRepeat"
+                attributeName="scale"
+                values="-230; 230; 160; -230; -160"
+                dur="0.65s"
+                repeatCount="indefinite"
+                begin="displaceAnimIn.end"
+                keySplines="
                     0.450, 0.120, 0.945, 0.325;
                     0.45, 0.12, 0.38, 1;
                     0.450, 0.120, 0.945, 0.325;
-                    0.45, 0.12, 0.38, 1" keyTimes="
-                    0;0.47;0.5;0.53;1" calcMode="spline" />
-                        <animate id="displaceAnimOut" attributeName="scale" values="-230; 0" dur="0.2s" repeatCount="0"
-                            begin="displaceAnimRepeat.end" />
-                    </feDisplacementMap>
-                </filter>
-                <linearGradient id="gradient" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
-                    <stop offset="0" stop-color="rgb(248, 0, 174)" />
-                    <stop offset=".15" stop-color="rgb(248, 0, 174)" />
-                    <stop offset="1" stop-color="rgb(248, 0, 174)">
-                        <animate attributeName="stop-color" values="rgb(248, 0, 174); rgba(1, 169, 247, 0)" dur="0.3s"
-                            repeatCount="infdefinite" begin="displaceAnimIn.begin" fill="freeze" />
-                        <animate attributeName="stop-color" values="rgba(1, 169, 247, 0); rgba(248, 0, 174)" dur="0.3s"
-                            repeatCount="infdefinite" begin="displaceAnimRepeat.end" fill="freeze" />
-                    </stop>
-                </linearGradient>
-            </defs>
-            <g class="soundbar">
-                <rect width="100%" height="100%" fill="transparent" fill-opacity="0" />
-                <rect x="0" y="35%" width="100%" height="30%" fill="url(#gradient)" />
-            </g>
+                    0.45, 0.12, 0.38, 1"
+                keyTimes="
+                    0;0.47;0.5;0.53;1"
+                calcMode="spline"
+              />
+              <animate
+                id="displaceAnimOut"
+                attributeName="scale"
+                values="-230; 0"
+                dur="0.2s"
+                repeatCount="0"
+                begin="displaceAnimRepeat.end"
+              />
+            </feDisplacementMap>
+          </filter>
+          <linearGradient
+            id="gradient"
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="1"
+            gradientUnits="objectBoundingBox"
+          >
+            <stop offset="0" stop-color="rgb(248, 0, 174)" />
+            <stop offset=".15" stop-color="rgb(248, 0, 174)" />
+            <stop offset="1" stop-color="rgb(248, 0, 174)">
+              <animate
+                attributeName="stop-color"
+                values="rgb(248, 0, 174); rgba(1, 169, 247, 0)"
+                dur="0.3s"
+                repeatCount="infdefinite"
+                begin="displaceAnimIn.begin"
+                fill="freeze"
+              />
+              <animate
+                attributeName="stop-color"
+                values="rgba(1, 169, 247, 0); rgba(248, 0, 174)"
+                dur="0.3s"
+                repeatCount="infdefinite"
+                begin="displaceAnimRepeat.end"
+                fill="freeze"
+              />
+            </stop>
+          </linearGradient>
+        </defs>
+        <g class="soundbar">
+          <rect width="100%" height="100%" fill="transparent" fill-opacity="0" />
+          <rect x="0" y="35%" width="100%" height="30%" fill="url(#gradient)" />
+        </g>
 
-            <g transform="translate(-120 -176)">
-                <svg width="80" height="80" x="100%" y="100%" viewBox="-40 -40 80 80">
-                    <path class="spinner" id="spinner" d="" />
-                    <polyline class="picto" points="-6,-10 -6,-10 12,0 -6,10 -6,10">
-                        <animate id="pictoIn" attributeName="points" from="-6,-10 -6,-10 12,0 -6,10 -6,10"
-                            to="-8,-8 8,-8 8,0 8,8 -8,8" dur="0.4s" fill="freeze" begin="displaceAnimIn.begin" />
-                        <animate id="pictoOut" attributeName="points" from="-8,-8 8,-8 8,0 8,8 -8,8"
-                            to="-6,-10 -6,-10 12,0 -6,10 -6,10" dur="0.4s" fill="freeze"
-                            begin="displaceAnimRepeat.end" />
-                    </polyline>
-                </svg>
-            </g>
-        </svg>
-        <div id="labelplay" class="playbut__text">Play</div>
-        <div id="labelstop" class="playbut__text playbut__text--stop" aria-hidden="true">Stop</div>
+        <g transform="translate(-120 -176)">
+          <svg width="80" height="80" x="100%" y="100%" viewBox="-40 -40 80 80">
+            <path class="spinner" id="spinner" d="" />
+            <polyline class="picto" points="-6,-10 -6,-10 12,0 -6,10 -6,10">
+              <animate
+                id="pictoIn"
+                attributeName="points"
+                from="-6,-10 -6,-10 12,0 -6,10 -6,10"
+                to="-8,-8 8,-8 8,0 8,8 -8,8"
+                dur="0.4s"
+                fill="freeze"
+                begin="displaceAnimIn.begin"
+              />
+              <animate
+                id="pictoOut"
+                attributeName="points"
+                from="-8,-8 8,-8 8,0 8,8 -8,8"
+                to="-6,-10 -6,-10 12,0 -6,10 -6,10"
+                dur="0.4s"
+                fill="freeze"
+                begin="displaceAnimRepeat.end"
+              />
+            </polyline>
+          </svg>
+        </g>
+      </svg>
+      <div id="labelplay" class="playbut__text">Play</div>
+      <div id="labelstop" class="playbut__text playbut__text--stop" aria-hidden="true">Stop</div>
     </button>
 
     <script type="module" src="./scripts/script.ts"></script>
-</body>
-
+  </body>
 </html>

@@ -1,5 +1,9 @@
 import type { Timeline } from "animejs";
-import filterTmpl, { createDisplacementMapUrls, useTextBlockSize, waveParkedX } from "./filter-template";
+import filterTmpl, {
+  createDisplacementMapUrls,
+  useTextBlockSize,
+  waveParkedX,
+} from "./filter-template";
 import { animeTimelineIn, animeTimelineOut, wipeInTarget, wipeOutTarget } from "./animetimeline";
 import { svg } from "../../js/query";
 
@@ -116,7 +120,9 @@ const measureTextBlock = async () => {
   let width = 0;
   let height = 0;
 
-  for (const panel of document.querySelectorAll<SVGForeignObjectElement>(".navi__expanded-wrapper")) {
+  for (const panel of document.querySelectorAll<SVGForeignObjectElement>(
+    ".navi__expanded-wrapper",
+  )) {
     panel.style.display = "block";
     panel.style.visibility = "hidden";
     const list = panel.querySelector<HTMLElement>(".l2");

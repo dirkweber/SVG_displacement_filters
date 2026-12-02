@@ -1,166 +1,277 @@
 <!doctype html>
 <html>
-
-<head>
+  <head>
     <meta charset="utf-8" />
     <title>Bright</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap"
+      rel="stylesheet"
+    />
     <link href="css/style.css" rel="stylesheet" />
-</head>
+  </head>
 
-<body>
-    <svg class="container" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 800 400">
-        <defs>
-            <svg id="mask-text" xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-                <linearGradient id="txtmask-gradient" x1="0" x2="0" y1="0" y2="1" color-interpolation="sRGB"
-                    gradientUnits="objectBoundingBox">
-                    <stop offset="0" stop-color="white" stop-opacity="0" />
-                    <stop offset="0.25" stop-color="white" stop-opacity="0.85" />
-                    <stop offset="0.5" stop-color="white" />
-                    <stop offset="0.75" stop-color="white" stop-opacity="0.85" />
-                    <stop offset="1" stop-color="white" stop-opacity="0" />
-                </linearGradient>
-                <rect width="100%" height="100%" fill="url(#txtmask-gradient)" />
-            </svg>
+  <body>
+    <svg
+      class="container"
+      xmlns="http://www.w3.org/2000/svg"
+      width="100%"
+      height="100%"
+      viewBox="0 0 800 400"
+    >
+      <defs>
+        <svg id="mask-text" xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+          <linearGradient
+            id="txtmask-gradient"
+            x1="0"
+            x2="0"
+            y1="0"
+            y2="1"
+            color-interpolation="sRGB"
+            gradientUnits="objectBoundingBox"
+          >
+            <stop offset="0" stop-color="white" stop-opacity="0" />
+            <stop offset="0.25" stop-color="white" stop-opacity="0.85" />
+            <stop offset="0.5" stop-color="white" />
+            <stop offset="0.75" stop-color="white" stop-opacity="0.85" />
+            <stop offset="1" stop-color="white" stop-opacity="0" />
+          </linearGradient>
+          <rect width="100%" height="100%" fill="url(#txtmask-gradient)" />
+        </svg>
 
-            <svg id="mask-main" xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-                <linearGradient id="txtmask-gradient" x1="0" x2="0" y1="0" y2="1" color-interpolation="sRGB"
-                    gradientUnits="objectBoundingBox">
-                    <stop offset="0" stop-color="white" stop-opacity="0" />
-                    <stop offset="0.25" stop-color="white" stop-opacity="1" />
-                    <stop offset="0.75" stop-color="white" stop-opacity="1" />
-                    <stop offset="1" stop-color="white" stop-opacity="0" />
-                </linearGradient>
-                <rect width="100%" height="100%" fill="url(#txtmask-gradient)" />
-            </svg>
-            <svg id="cover-displace" xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-                <linearGradient id="gradient" x1="0" x2="0" y1="0" y2="1" color-interpolation="sRGB"
-                    gradientUnits="objectBoundingBox">
-                    <stop offset="0" stop-color="rgb(127,0,127)" stop-opacity="0" />
-                    <stop offset="0.5" stop-color="rgb(127,0,127)" stop-opacity="0.8" />
-                    <stop offset="1" stop-color="rgb(127,0,127)" stop-opacity="0.85" />
-                </linearGradient>
-                <rect width="100%" height="100%" fill="url(#gradient)" />
-            </svg>
-            <filter id="dm-filter" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"
-                preserveAspectRatio="none">
-                <!-- Creating three color versions of the input text: -->
-                <feFlood flood-color="#FF55EB" flood-opacity="0.8" result="RED">
-                    <animate attributeName="flood-color" values="#FF55EB;#FF2160;#FF55EB" dur="8s" repeatCount="5000" />
-                </feFlood>
-                <feFlood flood-color="#E25800" flood-opacity="0.8" result="GREEN">
-                    <animate attributeName="flood-color" values="#E25800;#5D44FF;#E25800" dur="6s" repeatCount="5000" />
-                </feFlood>
-                <feFlood flood-color="#A106E8" flood-opacity="0.8" result="BLUE">
-                    <animate attributeName="flood-color" values="#A106E8;#1AD9FF;#A106E8" dur="2s" repeatCount="5000" />
-                </feFlood>
-                <feFlood flood-color="#000000" result="BLACK_TOP" width="100%" height="50%" />
-                <feFlood flood-color="#000000" result="BLACK_BOT" y="50%" width="100%" height="50%" />
-                <feComposite operator="in" in="RED" in2="SourceAlpha" result="RED_TEXT" />
-                <feComposite operator="in" in="GREEN" in2="SourceAlpha" result="GREEN_TEXT" />
-                <feComposite operator="in" in="BLUE" in2="SourceAlpha" result="BLUE_TEXT" />
+        <svg id="mask-main" xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+          <linearGradient
+            id="txtmask-gradient"
+            x1="0"
+            x2="0"
+            y1="0"
+            y2="1"
+            color-interpolation="sRGB"
+            gradientUnits="objectBoundingBox"
+          >
+            <stop offset="0" stop-color="white" stop-opacity="0" />
+            <stop offset="0.25" stop-color="white" stop-opacity="1" />
+            <stop offset="0.75" stop-color="white" stop-opacity="1" />
+            <stop offset="1" stop-color="white" stop-opacity="0" />
+          </linearGradient>
+          <rect width="100%" height="100%" fill="url(#txtmask-gradient)" />
+        </svg>
+        <svg id="cover-displace" xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+          <linearGradient
+            id="gradient"
+            x1="0"
+            x2="0"
+            y1="0"
+            y2="1"
+            color-interpolation="sRGB"
+            gradientUnits="objectBoundingBox"
+          >
+            <stop offset="0" stop-color="rgb(127,0,127)" stop-opacity="0" />
+            <stop offset="0.5" stop-color="rgb(127,0,127)" stop-opacity="0.8" />
+            <stop offset="1" stop-color="rgb(127,0,127)" stop-opacity="0.85" />
+          </linearGradient>
+          <rect width="100%" height="100%" fill="url(#gradient)" />
+        </svg>
+        <filter
+          id="dm-filter"
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          color-interpolation-filters="sRGB"
+          preserveAspectRatio="none"
+        >
+          <!-- Creating three color versions of the input text: -->
+          <feFlood flood-color="#FF55EB" flood-opacity="0.8" result="RED">
+            <animate
+              attributeName="flood-color"
+              values="#FF55EB;#FF2160;#FF55EB"
+              dur="8s"
+              repeatCount="5000"
+            />
+          </feFlood>
+          <feFlood flood-color="#E25800" flood-opacity="0.8" result="GREEN">
+            <animate
+              attributeName="flood-color"
+              values="#E25800;#5D44FF;#E25800"
+              dur="6s"
+              repeatCount="5000"
+            />
+          </feFlood>
+          <feFlood flood-color="#A106E8" flood-opacity="0.8" result="BLUE">
+            <animate
+              attributeName="flood-color"
+              values="#A106E8;#1AD9FF;#A106E8"
+              dur="2s"
+              repeatCount="5000"
+            />
+          </feFlood>
+          <feFlood flood-color="#000000" result="BLACK_TOP" width="100%" height="50%" />
+          <feFlood flood-color="#000000" result="BLACK_BOT" y="50%" width="100%" height="50%" />
+          <feComposite operator="in" in="RED" in2="SourceAlpha" result="RED_TEXT" />
+          <feComposite operator="in" in="GREEN" in2="SourceAlpha" result="GREEN_TEXT" />
+          <feComposite operator="in" in="BLUE" in2="SourceAlpha" result="BLUE_TEXT" />
 
-                <!-- Offsetting every color a little bit: -->
-                <feOffset in="RED_TEXT" dx="-15" dy="-15" result="RED_TEXT_OFF_TOP">
-                    <animate attributeName="dx" values="-15;2;-15" dur="6s" repeatCount="5000" />
-                    <animate attributeName="dy" values="-15;-70;-15" dur="7s" repeatCount="5000" />
-                </feOffset>
-                <feOffset in="GREEN_TEXT" dx="-4" dy="-9" result="GREEN_TEXT_OFF_TOP">
-                    <animate attributeName="dx" values="-4;-7; -4" dur="13s" repeatCount="5000" />
-                    <animate attributeName="dy" values="-9;-50;-9" dur="5s" repeatCount="5000" />
-                </feOffset>
-                <feOffset in="BLUE_TEXT" dx="15" dy="-3" result="BLUE_TEXT_OFF_TOP">
-                    <animate attributeName="dx" values="-20;-6;-20" dur="11s" repeatCount="5000" />
-                    <animate attributeName="dy" values="-3;-60;-3" dur="10s" repeatCount="5000" />
-                </feOffset>
-                <feOffset in="RED_TEXT" dx="-15" dy="15" result="RED_TEXT_OFF_BOT">
-                    <animate attributeName="dx" values="-16;1;-16" dur="13s" repeatCount="5000" />
-                    <animate attributeName="dy" values="15;100;15" dur="8s" repeatCount="5000" />
-                </feOffset>
-                <feOffset in="GREEN_TEXT" dx="0" dy="7" result="GREEN_TEXT_OFF_BOT">
-                    <animate attributeName="dx" values="0;-4;0" dur="8s" repeatCount="5000" />
-                    <animate attributeName="dy" values="7;60;7" dur="12s" repeatCount="5000" />
-                </feOffset>
-                <feOffset in="BLUE_TEXT" dx="15" dy="3" result="BLUE_TEXT_OFF_BOT">
-                    <animate attributeName="dx" values="20;-6;20" dur="11s" repeatCount="5000" />
-                    <animate attributeName="dy" values="3;80;3" dur="11s" repeatCount="5000" />
-                </feOffset>
+          <!-- Offsetting every color a little bit: -->
+          <feOffset in="RED_TEXT" dx="-15" dy="-15" result="RED_TEXT_OFF_TOP">
+            <animate attributeName="dx" values="-15;2;-15" dur="6s" repeatCount="5000" />
+            <animate attributeName="dy" values="-15;-70;-15" dur="7s" repeatCount="5000" />
+          </feOffset>
+          <feOffset in="GREEN_TEXT" dx="-4" dy="-9" result="GREEN_TEXT_OFF_TOP">
+            <animate attributeName="dx" values="-4;-7; -4" dur="13s" repeatCount="5000" />
+            <animate attributeName="dy" values="-9;-50;-9" dur="5s" repeatCount="5000" />
+          </feOffset>
+          <feOffset in="BLUE_TEXT" dx="15" dy="-3" result="BLUE_TEXT_OFF_TOP">
+            <animate attributeName="dx" values="-20;-6;-20" dur="11s" repeatCount="5000" />
+            <animate attributeName="dy" values="-3;-60;-3" dur="10s" repeatCount="5000" />
+          </feOffset>
+          <feOffset in="RED_TEXT" dx="-15" dy="15" result="RED_TEXT_OFF_BOT">
+            <animate attributeName="dx" values="-16;1;-16" dur="13s" repeatCount="5000" />
+            <animate attributeName="dy" values="15;100;15" dur="8s" repeatCount="5000" />
+          </feOffset>
+          <feOffset in="GREEN_TEXT" dx="0" dy="7" result="GREEN_TEXT_OFF_BOT">
+            <animate attributeName="dx" values="0;-4;0" dur="8s" repeatCount="5000" />
+            <animate attributeName="dy" values="7;60;7" dur="12s" repeatCount="5000" />
+          </feOffset>
+          <feOffset in="BLUE_TEXT" dx="15" dy="3" result="BLUE_TEXT_OFF_BOT">
+            <animate attributeName="dx" values="20;-6;20" dur="11s" repeatCount="5000" />
+            <animate attributeName="dy" values="3;80;3" dur="11s" repeatCount="5000" />
+          </feOffset>
 
-                <feBlend in="RED_TEXT_OFF_TOP" in2="GREEN_TEXT_OFF_TOP" result="BLEND_RG_TOP" mode="screen" />
-                <feBlend in="BLEND_RG_TOP" in2="BLUE_TEXT_OFF_TOP" result="BLEND_ALL_TOP" mode="normal" />
-                <feBlend in="RED_TEXT_OFF_BOT" in2="GREEN_TEXT_OFF_BOT" result="BLEND_RG_BOT" mode="screen" />
-                <feBlend in="BLEND_RG_BOT" in2="BLUE_TEXT_OFF_BOT" result="BLEND_ALL_BOT" mode="normal" />
+          <feBlend
+            in="RED_TEXT_OFF_TOP"
+            in2="GREEN_TEXT_OFF_TOP"
+            result="BLEND_RG_TOP"
+            mode="screen"
+          />
+          <feBlend in="BLEND_RG_TOP" in2="BLUE_TEXT_OFF_TOP" result="BLEND_ALL_TOP" mode="normal" />
+          <feBlend
+            in="RED_TEXT_OFF_BOT"
+            in2="GREEN_TEXT_OFF_BOT"
+            result="BLEND_RG_BOT"
+            mode="screen"
+          />
+          <feBlend in="BLEND_RG_BOT" in2="BLUE_TEXT_OFF_BOT" result="BLEND_ALL_BOT" mode="normal" />
 
-                <feMerge result="MERGE_ALL">
-                    <feMergeNode in="BLEND_ALL_BOT" />
-                    <feMergeNode in="BLEND_ALL_TOP" />
-                    <feMergeNode in="SourceGraphic" />
-                </feMerge>
+          <feMerge result="MERGE_ALL">
+            <feMergeNode in="BLEND_ALL_BOT" />
+            <feMergeNode in="BLEND_ALL_TOP" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
 
-                <feImage id="feimage-map" href="" data-map="fedm_vertical-map" width="100%" height="1936" x="0" y="0"
-                    result="MAP_TOP" preserveAspectRatio="none">
-                    <animate attributeName="y" values="0;-1536;" dur="20s" repeatCount="5000" />
-                </feImage>
-                <feImage id="feimage-map" href="" data-map="fedm_vertical-map" width="100%" height="1936" x="0"
-                    y="-1536" result="MAP_BOT" preserveAspectRatio="none">
-                    <animate attributeName="y" values="-1536;0;" dur="22s" repeatCount="5000" />
-                </feImage>
+          <feImage
+            id="feimage-map"
+            href=""
+            data-map="fedm_vertical-map"
+            width="100%"
+            height="1936"
+            x="0"
+            y="0"
+            result="MAP_TOP"
+            preserveAspectRatio="none"
+          >
+            <animate attributeName="y" values="0;-1536;" dur="20s" repeatCount="5000" />
+          </feImage>
+          <feImage
+            id="feimage-map"
+            href=""
+            data-map="fedm_vertical-map"
+            width="100%"
+            height="1936"
+            x="0"
+            y="-1536"
+            result="MAP_BOT"
+            preserveAspectRatio="none"
+          >
+            <animate attributeName="y" values="-1536;0;" dur="22s" repeatCount="5000" />
+          </feImage>
 
-                <feComposite in2="BLACK_TOP" in="MAP_TOP" operator="in" result="COMP_DISPLACE_TOP" />
-                <feComposite in2="BLACK_BOT" in="MAP_BOT" operator="in" result="COMP_DISPLACE_BOT" />
-                <feImage href="#cover-displace" x="0" y="42%" width="100%" height="15%" result="COVER_DISPLACE"
-                    preserveAspectRatio="none" />
+          <feComposite in2="BLACK_TOP" in="MAP_TOP" operator="in" result="COMP_DISPLACE_TOP" />
+          <feComposite in2="BLACK_BOT" in="MAP_BOT" operator="in" result="COMP_DISPLACE_BOT" />
+          <feImage
+            href="#cover-displace"
+            x="0"
+            y="42%"
+            width="100%"
+            height="15%"
+            result="COVER_DISPLACE"
+            preserveAspectRatio="none"
+          />
 
-                <feMerge result="MERGE_MAP_TOP">
-                    <feMergeNode in="COMP_DISPLACE_TOP" />
-                    <feMergeNode in="COVER_DISPLACE" />
-                </feMerge>
+          <feMerge result="MERGE_MAP_TOP">
+            <feMergeNode in="COMP_DISPLACE_TOP" />
+            <feMergeNode in="COVER_DISPLACE" />
+          </feMerge>
 
-                <feMerge result="MERGE_MAP_BOT">
-                    <feMergeNode in="COMP_DISPLACE_BOT" />
-                    <feMergeNode in="COVER_DISPLACE" />
-                </feMerge>
+          <feMerge result="MERGE_MAP_BOT">
+            <feMergeNode in="COMP_DISPLACE_BOT" />
+            <feMergeNode in="COVER_DISPLACE" />
+          </feMerge>
 
-                <feImage href="#mask-text" x="0" y="39.5%" width="100%" height="19%" result="MASK_TEXT"
-                    preserveAspectRatio="none" />
-                <feComposite in2="MASK_TEXT" in="SourceGraphic" operator="in" result="COMP_SOURCE" />
+          <feImage
+            href="#mask-text"
+            x="0"
+            y="39.5%"
+            width="100%"
+            height="19%"
+            result="MASK_TEXT"
+            preserveAspectRatio="none"
+          />
+          <feComposite in2="MASK_TEXT" in="SourceGraphic" operator="in" result="COMP_SOURCE" />
 
-                <feDisplacementMap in="MERGE_ALL" in2="MERGE_MAP_TOP" result="DISPLACE_MERGE_TOP" scale="800"
-                    xChannelSelector="R" yChannelSelector="B" />
+          <feDisplacementMap
+            in="MERGE_ALL"
+            in2="MERGE_MAP_TOP"
+            result="DISPLACE_MERGE_TOP"
+            scale="800"
+            xChannelSelector="R"
+            yChannelSelector="B"
+          />
 
-                <feDisplacementMap in="MERGE_ALL" in2="MERGE_MAP_BOT" result="DISPLACE_MERGE_BOT" scale="-800"
-                    xChannelSelector="R" yChannelSelector="B" />
+          <feDisplacementMap
+            in="MERGE_ALL"
+            in2="MERGE_MAP_BOT"
+            result="DISPLACE_MERGE_BOT"
+            scale="-800"
+            xChannelSelector="R"
+            yChannelSelector="B"
+          />
 
-                <feMerge result="MERGE_DISPLACEMENT">
-                    <feMergeNode in="DISPLACE_MERGE_TOP" />
-                    <feMergeNode in="DISPLACE_MERGE_BOT" />
-                </feMerge>
+          <feMerge result="MERGE_DISPLACEMENT">
+            <feMergeNode in="DISPLACE_MERGE_TOP" />
+            <feMergeNode in="DISPLACE_MERGE_BOT" />
+          </feMerge>
 
-                <feGaussianBlur in="MERGE_DISPLACEMENT" stdDeviation="3.5" result="BLUR_DISPLACE" />
+          <feGaussianBlur in="MERGE_DISPLACEMENT" stdDeviation="3.5" result="BLUR_DISPLACE" />
 
-                <feImage href="#mask-main" x="0" y="0" width="100%" height="100%" result="MASK_MAIN"
-                    preserveAspectRatio="none" />
-                <feMerge result="MERGE_MAP_TOP">
-                    <feMergeNode in="BLUR_DISPLACE" />
-                    <feMergeNode in="COMP_SOURCE" />
-                </feMerge>
-                <feComposite in2="MASK_MAIN" in="MERGE_MAP_TOP" operator="in" />
-            </filter>
-        </defs>
-        <g class="displacement">
-            <svg width="100%" height="100%" viewBox="0 0 800 400">
-                <rect width="100%" height="100%" fill="transparent" />
-                <text class="rubik" y="60%" x="50%" text-anchor="middle" letter-spacing="-.09em">
-                    bright
-                </text>
-            </svg>
-        </g>
+          <feImage
+            href="#mask-main"
+            x="0"
+            y="0"
+            width="100%"
+            height="100%"
+            result="MASK_MAIN"
+            preserveAspectRatio="none"
+          />
+          <feMerge result="MERGE_MAP_TOP">
+            <feMergeNode in="BLUR_DISPLACE" />
+            <feMergeNode in="COMP_SOURCE" />
+          </feMerge>
+          <feComposite in2="MASK_MAIN" in="MERGE_MAP_TOP" operator="in" />
+        </filter>
+      </defs>
+      <g class="displacement">
+        <svg width="100%" height="100%" viewBox="0 0 800 400">
+          <rect width="100%" height="100%" fill="transparent" />
+          <text class="rubik" y="60%" x="50%" text-anchor="middle" letter-spacing="-.09em">
+            bright
+          </text>
+        </svg>
+      </g>
     </svg>
 
     <script type="module" src="./scripts/script.ts"></script>
-</body>
-
+  </body>
 </html>
