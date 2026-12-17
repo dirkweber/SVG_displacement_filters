@@ -21,7 +21,9 @@ export default defineConfig({
   // A relative base keeps built asset URLs next to each page instead of the domain root.
   base: "./",
   root: "src",
-  publicDir: false,
+  // Files in src/public are copied to dist unchanged. The gallery links
+  // absolutemap.svg with a plain <a href>, which Vite does not emit as an asset.
+  publicDir: "public",
   html: {
     additionalAssetSources: {
       feImage: { srcAttributes: ["href", "xlink:href"] },
