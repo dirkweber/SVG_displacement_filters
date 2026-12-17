@@ -17,6 +17,9 @@ function htmlInputs() {
 }
 
 export default defineConfig({
+  // The demo is published under /wp-content/static/demos/2021/liquify/.
+  // A relative base keeps built asset URLs next to each page instead of the domain root.
+  base: "./",
   root: "src",
   publicDir: false,
   html: {
